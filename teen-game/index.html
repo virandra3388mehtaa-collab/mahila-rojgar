@@ -124,10 +124,10 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .topbar h2{font-family:"Baloo 2",cursive;font-size:clamp(20px,5vw,32px);margin:0;line-height:1;flex:1;min-width:0}
 .topbar h2 small{display:block;font-family:Nunito,sans-serif;font-size:12.5px;color:var(--muted);font-weight:800;margin-top:3px}
 .hud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.pill{background:linear-gradient(160deg,#1e1e4d,#12122e);border:2.5px solid #22e6ee;border-radius:16px;padding:7px 12px;min-width:0;flex:1 1 0}
+.pill{background:linear-gradient(160deg,#1e1e4d,#12122e);border:2.5px solid #22e6ee;border-radius:16px;padding:7px 8px;min-width:0;flex:1 1 0;overflow:hidden}
 .pill:nth-child(2){border-color:#ffc93c}.pill:nth-child(3){border-color:#ff3d9a}.pill:nth-child(4){border-color:#b6f34a}
-.pill small{display:block;font-size:10.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.pill b{font-size:21px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.pill small{display:block;font-size:9.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pill b{font-size:19px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill .coinic{color:var(--amber)} .pill .heart{color:var(--pink);letter-spacing:1px;font-size:17px;white-space:nowrap}
 .stage{position:relative;border-radius:24px;overflow:hidden;border:2px solid rgba(255,255,255,.14);
   box-shadow:0 24px 60px rgba(0,0,0,.5);background:#0b0b26;touch-action:none;user-select:none}
@@ -282,6 +282,56 @@ canvas.game{display:block;width:100%;height:min(58vh,540px);min-height:380px}
   22%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
   82%{opacity:1;transform:translate(-50%,-58%) scale(1)}
   100%{opacity:0;transform:translate(-50%,-82%) scale(.94)}}
+
+/* ---------- 200 LEVEL SYSTEM ---------- */
+.goalbar{margin:0 0 10px;padding:11px 14px;border-radius:16px;font-weight:900;font-size:14.5px;line-height:1.45;
+  background:linear-gradient(92deg,rgba(255,61,154,.28),rgba(255,201,60,.22),rgba(34,230,238,.24));
+  border:2px solid rgba(255,201,60,.65);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.daily{margin:22px auto 0;max-width:760px;text-align:center;padding:16px 18px;border-radius:22px;
+  background:linear-gradient(135deg,rgba(124,92,255,.42),rgba(255,61,154,.34));border:2.5px solid rgba(255,255,255,.55);
+  box-shadow:0 16px 36px rgba(0,0,0,.42)}
+.daily b{font-family:"Baloo 2",cursive;font-size:22px;display:block}
+.daily p{margin:5px 0 12px;color:#f1efff;font-weight:800;line-height:1.45}
+.daily button,.lvlrow button{font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);
+  padding:13px 20px;border-radius:999px;border:2.5px solid #fff;min-height:52px;
+  background:linear-gradient(145deg,#ff8a3c,#e0136e);box-shadow:0 10px 24px rgba(0,0,0,.42),inset 0 2px 0 rgba(255,255,255,.4)}
+.daily button:active,.lvlrow button:active{transform:scale(.95)}
+.lvlrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.lvlrow button:nth-child(1){background:linear-gradient(145deg,#00c2ff,#1d4ed8)}
+.lvlrow button:nth-child(2){background:linear-gradient(145deg,#4ade80,#15803d)}
+.lvlrow button:nth-child(3){background:linear-gradient(145deg,#ffb03c,#ea580c)}
+.starsrow{font-size:42px;letter-spacing:8px;color:#ffc93c;text-shadow:0 3px 12px rgba(255,201,60,.65);line-height:1.15;margin:2px 0 6px}
+.nextbtn{background:linear-gradient(145deg,#ffb03c,#ea580c)!important;font-size:21px!important}
+.lvlmodal{position:fixed;inset:0;z-index:60;display:none;background:rgba(5,4,24,.92);padding:16px;
+  padding-bottom:calc(16px + var(--bottom))}
+.lvlmodal.on{display:block}
+.lvlbox{max-width:860px;margin:0 auto;height:100%;display:flex;flex-direction:column;background:#151536;
+  border:3px solid rgba(255,255,255,.35);border-radius:26px;padding:18px;box-shadow:0 26px 70px rgba(0,0,0,.65)}
+.lvlbox h3{font-family:"Baloo 2",cursive;font-size:clamp(25px,6vw,38px);margin:0;line-height:1.05}
+.lvlbox .sub{color:var(--muted);font-weight:800;margin:6px 0 12px;line-height:1.45}
+.lvlhead{display:flex;gap:12px;align-items:flex-start}
+.lvlhead>div{flex:1;min-width:0}
+.lvlgrid{overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:4px 2px 16px}
+@media(min-width:640px){.lvlgrid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.zonehead{grid-column:1/-1;font-family:"Baloo 2",cursive;font-size:19px;color:#ffe9a8;margin:12px 0 0}
+.lvlcell{min-width:0;padding:4px 2px;min-height:66px;border-radius:18px;color:#fff;font-weight:900;font-size:20px;line-height:1.1;
+  border:2.5px solid rgba(255,255,255,.5);text-shadow:0 1px 3px rgba(0,0,0,.45);
+  background:linear-gradient(145deg,#7c5cff,#2563eb);box-shadow:0 8px 18px rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.35)}
+.lvlcell small{display:block;font-size:13px;color:#ffe9a8;letter-spacing:2px;margin-top:3px}
+.lvlcell.done{background:linear-gradient(145deg,#22c55e,#15803d)}
+.lvlcell.current{background:linear-gradient(145deg,#ffb03c,#e0136e);border-color:#fff;transform:scale(1.04)}
+.lvlcell.locked{background:#26264a;color:#8f8db5;border-color:rgba(255,255,255,.14);box-shadow:none}
+.lvlcell:active:not(:disabled){transform:scale(.93)}
+.dicechoice{margin-top:12px;padding:12px;border-radius:18px;background:rgba(255,201,60,.14);border:2.5px solid var(--amber)}
+.dicechoice p{margin:0 0 10px;font-weight:900;line-height:1.4}
+.dicechoice>div{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dicechoice button{white-space:pre-line;min-height:64px;border-radius:16px;color:#fff;font-weight:900;font-size:16px;line-height:1.3;padding:9px;
+  border:2.5px solid #fff;text-shadow:0 1px 3px rgba(0,0,0,.4);box-shadow:0 9px 20px rgba(0,0,0,.4)}
+#diceA{background:linear-gradient(145deg,#00c2ff,#1d4ed8)}
+#diceB{background:linear-gradient(145deg,#ff5c8a,#be185d)}
+.dicechoice button:active{transform:scale(.94)}
+.shieldinfo{text-align:center;font-weight:900;color:#ffe9a8;margin:10px 0 0;line-height:1.45}
+@media(max-width:560px){.iconbtn{width:46px;height:46px;flex-basis:46px;font-size:19px}.topbar{gap:7px}.topbar h2{font-size:20px}.topbar h2 small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.stars i,.dice.rolling,.trophy,.overlay.celebrate::before,.overlay.celebrate h3{animation:none}.screen.on{animation:none}.mile.show{animation:none;opacity:1;transform:translate(-50%,-50%)}.play-badge,.play-badge::after{animation:none}.card .art{transition:none}}
 </style>
 </head>
@@ -292,9 +342,9 @@ canvas.game{display:block;width:100%;height:min(58vh,540px);min-height:380px}
   <section id="home" class="screen on">
     <div class="hero">
       <div class="stars" id="stars" aria-hidden="true"></div>
-      <span class="badge">🎮 3 Game • Ek Click • Full Maza</span>
+      <span class="badge">🎮 3 Game • 200-200 Level • Full Maza</span>
       <h1><span class="t1">Teen</span> <span class="t2">Game</span><span class="t3">!</span></h1>
-      <p>Train se bhaago, pahad par koodo, ya saanp-seedhi me 100 tak race lagao — <b style="color:#ffc93c">jeetne par badhai bhi milegi! 🎉</b> Kaunsa pehle kheloge?</p>
+      <p>Train se bhaago, pahad par koodo, ya saanp-seedhi me 100 tak race lagao — <b style="color:#ffc93c">har game me 200 level, mission aur jeetne par badhai bhi milegi! 🎉</b> Kaunsa pehle kheloge?</p>
     </div>
 
     <div class="cards">
@@ -382,11 +432,11 @@ canvas.game{display:block;width:100%;height:min(58vh,540px);min-height:380px}
             </g>
           </svg>
           <span class="thumb-shade"></span>
-          <span class="chip no-chip">Game 1 • Runner</span>
-          <span class="chip best-chip">★ Best <b id="best-runner">0</b></span>
+          <span class="chip no-chip">Game 1</span>
+          <span class="chip best-chip">⭐ Level <b id="lvl-runner">1/200</b></span>
           <span class="thumb-text">
             <h2>Neon <span class="accent">Metro Rush</span></h2>
-            <span class="hook">🚆 Train se bacho, coin looto!</span>
+            <span class="hook">🚆 200 Level — mission poora karo!</span>
           </span>
           <span class="play-badge">▶ KHELO</span>
         </span>
@@ -476,11 +526,11 @@ canvas.game{display:block;width:100%;height:min(58vh,540px);min-height:380px}
             <g fill="#fff"><path d="M356 40 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5-8 -8-3.5 8-3.5Z"/><path d="M110 150 l2.6 6 6 2.6 -6 2.6 -2.6 6 -2.6-6 -6-2.6 6-2.6Z"/></g>
           </svg>
           <span class="thumb-shade"></span>
-          <span class="chip no-chip">Game 2 • Adventure</span>
-          <span class="chip best-chip">★ Best <b id="best-platform">0</b></span>
+          <span class="chip no-chip">Game 2</span>
+          <span class="chip best-chip">⭐ Level <b id="lvl-platform">1/200</b></span>
           <span class="thumb-text">
             <h2>Hoodie Wala <span class="accent">Safar</span></h2>
-            <span class="hook">🦘 Double jump, dushman kuchlo!</span>
+            <span class="hook">🔑 Chaabi lo, gate kholo, jhande tak jao!</span>
           </span>
           <span class="play-badge">▶ KHELO</span>
         </span>
@@ -565,19 +615,29 @@ canvas.game{display:block;width:100%;height:min(58vh,540px);min-height:380px}
             </g>
           </svg>
           <span class="thumb-shade"></span>
-          <span class="chip no-chip">Game 3 • Board Game</span>
-          <span class="chip best-chip">★ Jeet <b id="best-snake">0</b></span>
+          <span class="chip no-chip">Game 3</span>
+          <span class="chip best-chip">⭐ Level <b id="lvl-snake">1/200</b></span>
           <span class="thumb-text">
             <h2>Saanp <span class="accent">Seedhi</span></h2>
-            <span class="hook">🏆 100 tak pehle kaun?</span>
+            <span class="hook">🧠 Do pase — sahi wala chunno!</span>
           </span>
           <span class="play-badge">▶ KHELO</span>
         </span>
       </button>
     </div>
 
+    <div class="daily" id="dailyBox">
+      <b>🔥 Aaj Ka Challenge</b>
+      <p id="dailyText">Aaj ka mission taiyaar hai!</p>
+      <button id="dailyBtn" type="button">▶ Challenge Khelo</button>
+    </div>
+    <div class="lvlrow" aria-label="Level chuno">
+      <button type="button" data-levels="runner">🗺️ Runner ke 200 Level</button>
+      <button type="button" data-levels="platform">🗺️ Hoodie ke 200 Level</button>
+      <button type="button" data-levels="snake">🗺️ Saanp ke 200 Level</button>
+    </div>
     <div class="tips">
-      <span>📱 Swipe + touch button</span><span>⌨️ Keyboard bhi chalega</span><span>🔊 Sound on/off</span><span>⚡ Smooth 60fps</span>
+      <span>📱 Swipe + touch button</span><span>⌨️ Keyboard bhi chalega</span><span>🔊 Sound on/off</span><span>⭐ 200 Level • 3 Star</span>
     </div>
     <p class="foot">Teeno game yahin browser me chalte hain — kuch download nahi karna.</p>
   </section>
@@ -587,15 +647,18 @@ canvas.game{display:block;width:100%;height:min(58vh,540px);min-height:380px}
     <div class="topbar">
       <button class="iconbtn" data-home aria-label="Wapas menu">←</button>
       <h2>Neon Metro Rush<small>Swipe karo ya arrow key dabao</small></h2>
+      <button class="iconbtn" data-levels="runner" aria-label="Runner level chuno">🗺️</button>
       <button class="iconbtn muteBtn" aria-label="Sound on ya off">🔊</button>
       <button class="iconbtn" id="runnerPause" aria-label="Pause ya resume">⏸</button>
     </div>
     <div class="hud">
+      <div class="pill"><small>Level</small><b id="rLevel">1/200</b></div>
       <div class="pill"><small>Score</small><b id="rScore">0</b></div>
       <div class="pill"><small>Coins</small><b><span class="coinic">●</span> <span id="rCoins">0</span></b></div>
       <div class="pill"><small>Doori</small><b id="rDist">0m</b></div>
       <div class="pill"><small>Bonus</small><b id="rMult">×1</b></div>
     </div>
+    <div class="goalbar" id="runnerGoal">🎯 Mission taiyaar hai</div>
     <div class="stage" id="runnerStage">
       <canvas class="game" id="runnerCanvas"></canvas>
       <div class="magnetbar" id="magnetBar">🧲 Magnet <span class="track"><span class="fill" id="magnetFill" style="display:block;width:100%"></span></span></div>
@@ -611,6 +674,8 @@ canvas.game{display:block;width:100%;height:min(58vh,540px);min-height:380px}
             <div><small>Coins</small><b id="roCoins">0</b></div>
             <div><small>Best</small><b id="roBest">0</b></div>
           </div>
+          <div class="starsrow" id="runnerStars" aria-label="Stars"></div>
+          <button class="bigbtn nextbtn" id="runnerNext" style="display:none">▶ Agla Level</button>
           <button class="bigbtn" id="runnerRestart">↻ Phir se daudo</button>
           <button class="bigbtn alt" data-home>Menu</button>
         </div>
@@ -637,15 +702,18 @@ canvas.game{display:block;width:100%;height:min(58vh,540px);min-height:380px}
     <div class="topbar">
       <button class="iconbtn" data-home aria-label="Wapas menu">←</button>
       <h2>Hoodie Wala Safar<small>Double-jump ke liye hawa me phir koodo</small></h2>
+      <button class="iconbtn" data-levels="platform" aria-label="Hoodie level chuno">🗺️</button>
       <button class="iconbtn muteBtn" aria-label="Sound on ya off">🔊</button>
       <button class="iconbtn" id="platPause" aria-label="Pause ya resume">⏸</button>
     </div>
     <div class="hud">
+      <div class="pill"><small>Level</small><b id="pLevel">1/200</b></div>
       <div class="pill"><small>Jaan</small><b class="heart" id="pHearts">♥♥♥</b></div>
       <div class="pill"><small>Score</small><b id="pScore">0</b></div>
       <div class="pill"><small>Coins</small><b><span class="coinic">●</span> <span id="pCoins">0</span></b></div>
       <div class="pill"><small>Combo</small><b id="pCombo">×1</b></div>
     </div>
+    <div class="goalbar" id="platGoal">🎯 Mission taiyaar hai</div>
     <div class="stage" id="platStage">
       <canvas class="game" id="platCanvas"></canvas>
       <div class="toast" id="platToast"></div>
@@ -660,6 +728,8 @@ canvas.game{display:block;width:100%;height:min(58vh,540px);min-height:380px}
             <div><small>Coins</small><b id="poCoins">0</b></div>
             <div><small>Best</small><b id="poBest">0</b></div>
           </div>
+          <div class="starsrow" id="platStars" aria-label="Stars"></div>
+          <button class="bigbtn nextbtn" id="platNext" style="display:none">▶ Agla Level</button>
           <button class="bigbtn" id="platRestart">↻ Phir se safar</button>
           <button class="bigbtn alt" data-home>Menu</button>
         </div>
@@ -685,9 +755,11 @@ canvas.game{display:block;width:100%;height:min(58vh,540px);min-height:380px}
     <div class="topbar">
       <button class="iconbtn" data-home aria-label="Wapas menu">←</button>
       <h2>Saanp Seedhi<small>100 par exact number se jeeto</small></h2>
+      <button class="iconbtn" data-levels="snake" aria-label="Saanp level chuno">🗺️</button>
       <button class="iconbtn muteBtn" aria-label="Sound on ya off">🔊</button>
       <button class="iconbtn" id="slReset" aria-label="Naya game">↻</button>
     </div>
+    <div class="goalbar" id="snakeGoal">🎯 Mission taiyaar hai</div>
     <div class="sl-layout">
       <div class="boardwrap" id="boardWrap">
         <div class="board" id="board"></div>
@@ -704,6 +776,8 @@ canvas.game{display:block;width:100%;height:min(58vh,540px);min-height:380px}
               <div><small>Uske pase</small><b id="slWinRolls">0</b></div>
               <div><small>Kul pase</small><b id="slWinTotal">0</b></div>
             </div>
+            <div class="starsrow" id="slStars" aria-label="Stars"></div>
+            <button class="bigbtn nextbtn" id="slNext" style="display:none">▶ Agla Level</button>
             <button class="bigbtn" id="slAgain">↻ Phir Se Khelo</button>
             <button class="bigbtn alt" data-home>Menu</button>
           </div>
@@ -727,14 +801,29 @@ canvas.game{display:block;width:100%;height:min(58vh,540px);min-height:380px}
         </div>
         <div class="dicezone">
           <div class="dice" id="dice" aria-label="Pasa"></div>
-          <button class="rollbtn" id="rollBtn">🎲 Pasa phenko</button>
+          <button class="rollbtn" id="rollBtn">🎲 Do pase phenko</button>
+          <div class="dicechoice" id="diceChoice" style="display:none">
+            <p>🧠 Dimaag lagao — kaunsa pasa chunoge?<br>Saanp se bacho, seedhi pakdo!</p>
+            <div><button type="button" id="diceA"></button><button type="button" id="diceB"></button></div>
+          </div>
+          <p class="shieldinfo" id="shieldInfo"></p>
           <p class="msg" id="slMsg" aria-live="polite">Tumhari baari hai — pasa phenko!</p>
         </div>
         <div class="legend"><span>🪜 Seedhi = upar</span><span>🐍 Saanp = neeche</span><span>6 = ek aur baari</span></div>
       </div>
     </div>
-    <p class="hint">Seedhi mili to upar chadho, saanp ke munh par pahunche to neeche fislo. 100 se zyada number aaya to wahin ruko — jeet ke liye exact number chahiye!</p>
+    <p class="hint">Har baari do pase aayenge — sahi wala chunna hi asli khel hai! Seedhi mili to upar, saanp mila to neeche (shield ek baar bachayega). Computer har level par zyada hoshiyaar hota jayega. Match jeeto, agla level khulega — kul 200 level!</p>
   </section>
+</div>
+
+<div class="lvlmodal" id="levelModal" role="dialog" aria-modal="true" aria-label="Level chuno">
+  <div class="lvlbox">
+    <div class="lvlhead">
+      <div><h3 id="levelTitle">🗺️ Level Chuno</h3><p class="sub" id="levelSub"></p></div>
+      <button class="iconbtn" id="levelClose" aria-label="Band karo">✕</button>
+    </div>
+    <div class="lvlgrid" id="levelGrid"></div>
+  </div>
 </div>
 
 <script>
@@ -866,6 +955,180 @@ function setText(id,val){var el=$(id);if(el&&el._v!==val){el._v=val;el.textConte
 document.addEventListener("visibilitychange",function(){
   if(document.hidden){if(active==="runner")Runner.setPause(true);if(active==="platform")Platform.setPause(true)}
 });
+
+/* ================= 200 LEVEL SYSTEM (teeno game) =================
+   Har game ke 200 level. Level jeetne par agla khulta hai, 1-3 star milte
+   hain. Har 10 level par naya zone. Progress save rehta hai, taaki
+   player wahin se aage khele jahan chhoda tha. */
+var MAX_LEVEL=200;
+var Progress={
+  runner:{unlocked:1,current:1,stars:{}},
+  platform:{unlocked:1,current:1,stars:{}},
+  snake:{unlocked:1,current:1,stars:{}}
+};
+var winStreak=0;
+var SAVE_KEY="teen-game-progress-v1";
+function saveProgress(){
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(
+    {Progress:Progress,winStreak:winStreak,best:best}))}catch(e){}
+}
+(function loadProgress(){
+  try{
+    var raw=localStorage.getItem(SAVE_KEY);if(!raw)return;
+    var data=JSON.parse(raw);if(!data||!data.Progress)return;
+    ["runner","platform","snake"].forEach(function(g){
+      var saved=data.Progress[g];if(!saved)return;
+      var unlocked=clamp(parseInt(saved.unlocked,10)||1,1,MAX_LEVEL);
+      Progress[g].unlocked=unlocked;
+      Progress[g].current=clamp(parseInt(saved.current,10)||unlocked,1,unlocked);
+      Progress[g].stars={};
+      if(saved.stars)for(var k in saved.stars){
+        var lv=parseInt(k,10),st=parseInt(saved.stars[k],10);
+        if(lv>=1&&lv<=MAX_LEVEL&&st>=1&&st<=3)Progress[g].stars[lv]=st;
+      }
+    });
+    winStreak=Math.max(0,parseInt(data.winStreak,10)||0);
+    if(data.best){
+      best.runner=Math.max(0,parseInt(data.best.runner,10)||0);
+      best.platform=Math.max(0,parseInt(data.best.platform,10)||0);
+      best.snakeWins=Math.max(0,parseInt(data.best.snakeWins,10)||0);
+    }
+  }catch(e){}
+})();
+var GAME_NAMES={runner:"🚆 Neon Metro Rush",platform:"🦘 Hoodie Wala Safar",snake:"🐍 Saanp Seedhi"};
+var RUNNER_ZONES=["🌆 Neon Sheher","🌇 Sunset Station","🌲 Jungle Night","❄️ Barf Wali Line","🌋 Lava Metro","🌌 Galaxy Line"];
+var PLAT_ZONES=["🌿 Hari Ghaas Wala Maidan","🕳️ Andheri Guffa","❄️ Barf Wala Pahad","🌋 Lava Wala Ilaka","☁️ Baadalon Ke Upar","🌴 Ghane Jungle"];
+function zoneName(game,lvl){
+  var z=Math.floor((lvl-1)/10)%6;
+  return game==="runner"?RUNNER_ZONES[z]:game==="platform"?PLAT_ZONES[z]:
+    ["🌱 Shuruaat","🔥 Garam Match","🧠 Dimaag Wala Match","🐍 Saanp Raj","👑 Champion Match","🏆 Legend Match"][z];
+}
+function lvlCfg(game,lvl){
+  lvl=clamp(lvl,1,MAX_LEVEL);
+  if(game==="runner")return{
+    target:300+(lvl-1)*16+Math.floor((lvl-1)/20)*60,
+    coins:Math.min(60,8+Math.floor(lvl*0.4)),
+    near:Math.min(22,3+Math.floor(lvl/7)),
+    speed:21+Math.min(15,(lvl-1)*0.085),
+    zone:Math.floor((lvl-1)/10)%6};
+  if(game==="platform")return{
+    length:2000+Math.min(3600,(lvl-1)*24),
+    coins:Math.min(45,10+Math.floor(lvl/4)),
+    keys:lvl<40?1:(lvl<120?2:3),
+    gapMax:Math.min(138,96+lvl*0.28),
+    enemyBonus:Math.min(55,lvl*0.4),
+    enemyChance:Math.min(0.92,0.58+lvl*0.0022),
+    zone:Math.floor((lvl-1)/10)%6};
+  return{
+    smart:Math.min(0.93,0.18+lvl*0.004),
+    shields:(lvl%25===0)?2:1,
+    zone:Math.floor((lvl-1)/10)%6};
+}
+function goalText(game,lvl){
+  var c=lvlCfg(game,lvl);
+  if(game==="runner")return "🎯 Level "+lvl+"/200 • "+zoneName(game,lvl)+
+    " — "+fmt(c.target)+"m daudo! ⭐⭐ ke liye "+c.coins+" coin, ⭐⭐⭐ ke liye "+c.near+
+    " baar train ke paas se niklo (near-miss). Coin ke liye risk lena hai ya safe? Dimaag lagao!";
+  if(game==="platform")return "🎯 Level "+lvl+"/200 • "+zoneName(game,lvl)+
+    " — "+c.keys+" chaabi 🔑 lo, switch dabakar gate kholo, jhande 🏁 tak pahuncho! ⭐⭐ ke liye "+
+    c.coins+" coin, ⭐⭐⭐ ke liye bina jaan gawaye. Upar wala raasta ya neeche wala — chunno!";
+  return "🎯 Level "+lvl+"/200 • "+zoneName(game,lvl)+
+    " — Computer ko harakar 100 tak pahuncho! Har baari 2 pase aayenge, sahi wala chunno. "+
+    "Computer ki hoshiyaari: "+Math.round(c.smart*100)+"% • Saanp-Shield: "+c.shields+" 🛡️";
+}
+function starsText(n){n=clamp(n,0,3);return "★".repeat(n)+"☆".repeat(3-n)}
+function totalStars(game){
+  var t=0,st=Progress[game].stars;
+  for(var k in st)t+=st[k];
+  return t;
+}
+function completeLevel(game,lvl,stars){
+  stars=clamp(stars,1,3);
+  var P=Progress[game];
+  if(!P.stars[lvl]||stars>P.stars[lvl])P.stars[lvl]=stars;
+  P.unlocked=Math.max(P.unlocked,Math.min(MAX_LEVEL,lvl+1));
+  winStreak++;
+  updateMenuLevels();
+  return stars;
+}
+function dailyChallenge(){
+  var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
+  var games=["runner","platform","snake"],game=games[seed%3];
+  return{game:game,level:Progress[game].unlocked};
+}
+function updateMenuLevels(){
+  saveProgress();
+  ["runner","platform","snake"].forEach(function(g){
+    var el=$("lvl-"+g);
+    if(el)el.textContent=Progress[g].current+"/200";
+  });
+  var dc=dailyChallenge(),c=lvlCfg(dc.game,dc.level);
+  var mission=dc.game==="runner"?fmt(c.target)+"m daud + "+c.coins+" coin":
+    dc.game==="platform"?c.keys+" chaabi + "+c.coins+" coin + jhanda":
+    "computer ko harao (hoshiyaari "+Math.round(c.smart*100)+"%)";
+  var dt=$("dailyText");
+  if(dt)dt.textContent=GAME_NAMES[dc.game]+" • Level "+dc.level+" — "+mission+
+    (winStreak>0?"  •  🔥 Jeet ki streak: "+winStreak:"  •  Jeetkar streak banao!");
+}
+/* ---- level select map ---- */
+var levelSelectGame="runner",levelResume=null;
+function openLevelSelect(game){
+  levelSelectGame=game;
+  var P=Progress[game];
+  levelResume=null;
+  if(active==="runner"&&typeof Runner!=="undefined"){Runner.setPause(true);levelResume="runner"}
+  if(active==="platform"&&typeof Platform!=="undefined"){Platform.setPause(true);levelResume="platform"}
+  $("levelTitle").textContent="🗺️ "+GAME_NAMES[game]+" — 200 Level";
+  $("levelSub").textContent="Khule hue level: "+P.unlocked+"/200 • Kul star: "+totalStars(game)+
+    "/600 • Taala 🔒 wala level pehle wala jeetne par khulega.";
+  var html="";
+  for(var i=1;i<=MAX_LEVEL;i++){
+    if((i-1)%10===0)html+='<div class="zonehead">Level '+i+"–"+(i+9)+" • "+zoneName(game,i)+"</div>";
+    var locked=i>P.unlocked,done=!!P.stars[i];
+    html+='<button type="button" class="lvlcell'+(locked?" locked":done?" done":"")+
+      (i===P.current?" current":"")+'" data-lvl="'+i+'"'+(locked?" disabled":"")+
+      ' aria-label="Level '+i+(locked?" band hai":"")+'">'+
+      (locked?"🔒":i)+"<small>"+(locked?"band":starsText(P.stars[i]||0))+"</small></button>";
+  }
+  $("levelGrid").innerHTML=html;
+  $("levelModal").classList.add("on");
+  var cur=$("levelGrid").querySelector(".current");
+  if(cur)setTimeout(function(){cur.scrollIntoView({block:"center"})},30);
+}
+function closeLevelSelect(resume){
+  $("levelModal").classList.remove("on");
+  if(resume&&levelResume==="runner")Runner.setPause(false);
+  if(resume&&levelResume==="platform")Platform.setPause(false);
+  levelResume=null;
+}
+function startLevel(game,lvl){
+  Progress[game].current=clamp(lvl,1,MAX_LEVEL);
+  updateMenuLevels();
+  closeLevelSelect(false);
+  Sound.ensure();Sound.click();
+  show(game);
+}
+function nextLevel(game){
+  var n=Math.min(MAX_LEVEL,Progress[game].current+1);
+  startLevel(game,n);
+}
+document.querySelectorAll("[data-levels]").forEach(function(b){
+  b.addEventListener("click",function(){Sound.ensure();Sound.click();openLevelSelect(b.getAttribute("data-levels"))});
+});
+$("levelClose").addEventListener("click",function(){Sound.click();closeLevelSelect(true)});
+$("levelGrid").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-lvl]"):null;
+  if(!b||b.disabled)return;
+  startLevel(levelSelectGame,parseInt(b.getAttribute("data-lvl"),10));
+});
+$("dailyBtn").addEventListener("click",function(){
+  var dc=dailyChallenge();startLevel(dc.game,dc.level);
+});
+$("runnerNext").addEventListener("click",function(){nextLevel("runner")});
+$("platNext").addEventListener("click",function(){nextLevel("platform")});
+$("slNext").addEventListener("click",function(){nextLevel("snake")});
+updateMenuLevels();
+
 
 /* ================= REAL MAN CHARACTER (shared drawing kit) =================
    Ek hi aadmi dono game me: gehri tvacha, kaale baal, halki daadhi.
@@ -1108,20 +1371,26 @@ var Runner=(function(){
     {name:"🌇 Sunset Station",sky1:"#4a0e3a",sky2:"#b23a48",track:"#33204d",rail:"#ffc93c",side:"#ff8a3c",build:"#2a1230",win:"#ffc93c"},
     {name:"🌲 Jungle Night",sky1:"#04231c",sky2:"#0b4a3a",track:"#123528",rail:"#b6f34a",side:"#37d67a",build:"#07231a",win:"#b6f34a"},
     {name:"❄️ Barf Wali Line",sky1:"#0a2a5e",sky2:"#3a7bd5",track:"#274b73",rail:"#aee9ff",side:"#ffffff",build:"#16345e",win:"#dff6ff"},
-    {name:"🌋 Lava Metro",sky1:"#2b0505",sky2:"#6e1414",track:"#3a1414",rail:"#ff8a3c",side:"#ff3d3d",build:"#240808",win:"#ffc93c"}
+    {name:"🌋 Lava Metro",sky1:"#2b0505",sky2:"#6e1414",track:"#3a1414",rail:"#ff8a3c",side:"#ff3d3d",build:"#240808",win:"#ffc93c"},
+    {name:"🌌 Galaxy Line",sky1:"#050514",sky2:"#1b0a4a",track:"#141438",rail:"#e879f9",side:"#22e6ee",build:"#0b0b26",win:"#e879f9"}
   ];
   var S=null,raf=null,last=0;
   function reset(){
-    S={running:true,paused:false,over:false,time:0,speed:23,dist:0,score:0,coins:0,
+    var lvl=Progress.runner.current,cfg=lvlCfg("runner",lvl);
+    S={running:true,paused:false,over:false,completed:false,time:0,speed:cfg.speed,dist:0,score:0,coins:0,
+       level:lvl,cfg:cfg,near:0,shield:0,slowT:0,invT:0,
        lane:0,lanePos:0,jumpY:0,vy:0,sliding:0,slideGrace:0,jumpBuf:0,runPhase:0,magnet:0,
-       obstacles:[],items:[],spawnT:1.6,biome:0,shake:0,deadT:0,lastSafe:0,poseAir:0,poseSlide:0,crash:0,mileIdx:0};
+       obstacles:[],items:[],spawnT:1.6,biome:cfg.zone,shake:0,deadT:0,lastSafe:0,poseAir:0,poseSlide:0,crash:0,mileIdx:0};
+    setText("rLevel",lvl+"/200");
+    $("runnerGoal").textContent=goalText("runner",lvl);
+    $("runnerNext").style.display="none";$("runnerStars").textContent="";
     $("runnerOver").classList.remove("on","celebrate");$("runnerPaused").classList.remove("on");
     $("runnerTrophy").classList.remove("show");$("runnerMile").classList.remove("show");
     $("runnerConfetti").innerHTML="";
     $("runnerPause").textContent="⏸";updateHUD();
   }
   function start(){reset();last=performance.now();if(!raf)raf=requestAnimationFrame(loop);
-    toast($("runnerToast"),"🏃 Daud shuru! Swipe karo");}
+    toast($("runnerToast"),"🎯 Level "+S.level+": "+fmt(S.cfg.target)+"m daudo!");}
   function stop(){if(raf)cancelAnimationFrame(raf);raf=null;if(S)S.running=false}
   function setPause(p){
     if(!S||S.over)return;S.paused=p;
@@ -1132,6 +1401,9 @@ var Runner=(function(){
   function updateHUD(){
     setText("rScore",fmt(S.score));setText("rCoins",String(S.coins));
     setText("rDist",fmt(S.dist)+"m");setText("rMult","×"+mult());
+    setText("runnerGoal","🎯 Level "+S.level+"/200: "+fmt(Math.min(S.dist,S.cfg.target))+"/"+fmt(S.cfg.target)+
+      "m  •  🪙 "+S.coins+"/"+S.cfg.coins+"  •  🔥 Near-miss "+S.near+"/"+S.cfg.near+
+      (S.shield>0?"  •  🛡️ Shield taiyaar":"")+(S.slowT>0?"  •  ⏳ Slow-mo!":""));
     var mb=$("magnetBar"),on=S.magnet>0;
     if(mb._on!==on){mb._on=on;mb.style.display=on?"flex":"none"}
     if(on){var pc=Math.round(S.magnet/7*100);
@@ -1158,9 +1430,13 @@ var Runner=(function(){
     var safe=pick(choices);S.lastSafe=safe;
     var lanes=[-1,0,1].filter(function(l){return l!==safe});
     var roll=Math.random();
-    var twoChance=S.dist<300?0.10:(S.dist<800?0.26:0.38);
+    var twoChance=Math.min(0.52,0.08+S.level*0.0022+(S.dist>600?0.08:0));
     if(roll<1-twoChance-0.16){ /* one obstacle, safe lane hamesha khaali */
-      S.obstacles.push({lane:pick(lanes),z:100,type:pick(["barrier","overhead","train"])});
+      var obLane=pick(lanes);
+      S.obstacles.push({lane:obLane,z:100,type:pick(["barrier","overhead","train"])});
+      /* risk wala coin trail — khatre wali lane me zyada coin, lena hai to dimaag lagao */
+      if(Math.random()<0.42)for(var rc=0;rc<5;rc++)
+        S.items.push({lane:obLane,z:88-rc*4,y:0.55,kind:"coin"});
     }else if(roll<1-0.16){ /* two obstacles, safe lane free */
       lanes.forEach(function(l){S.obstacles.push({lane:l,z:100,type:pick(["barrier","overhead","train","barrier"])})});
     }else{ /* coin arc / line celebration */
@@ -1174,6 +1450,10 @@ var Runner=(function(){
     }
     if(Math.random()<0.085&&S.magnet<=0)
       S.items.push({lane:safe,z:96,y:0.35,kind:"magnet"});
+    else if(Math.random()<0.055&&S.shield<=0)
+      S.items.push({lane:safe,z:96,y:0.35,kind:"shield"});
+    else if(Math.random()<0.045&&S.slowT<=0)
+      S.items.push({lane:safe,z:96,y:0.35,kind:"slow"});
   }
   var MILES=[250,500,1000,2000,3000,5000,7500,10000,15000,20000];
   function checkMile(){
@@ -1188,7 +1468,9 @@ var Runner=(function(){
     S.over=true;S.shake=14;Sound.crash();
     var prevBest=best.runner,scoreNow=Math.floor(S.score),isRecord=scoreNow>prevBest;
     best.runner=Math.max(best.runner,scoreNow);
-    $("best-runner").textContent=fmt(best.runner);
+    winStreak=0;updateMenuLevels();
+    $("runnerNext").style.display="none";
+    $("runnerStars").textContent="☆☆☆";
     $("roScore").textContent=fmt(S.score);$("roCoins").textContent=S.coins;$("roBest").textContent=fmt(best.runner);
     var over=$("runnerOver");
     if(isRecord){
@@ -1200,8 +1482,8 @@ var Runner=(function(){
     }else{
       over.classList.remove("celebrate");$("runnerTrophy").classList.remove("show");
       $("runnerOverTitle").textContent="💥 Takkar ho gayi!";
-      $("runnerOverMsg").textContent=S.dist>900?"Kya daud thi! "+fmt(S.dist)+" meter! 🔥":
-        S.dist>450?"Bahut badhiya — "+fmt(S.dist)+" meter daud liye!":"Koi baat nahi, ek baar aur try karo!";
+      $("runnerOverMsg").textContent="Level "+S.level+" ka target "+fmt(S.cfg.target)+"m tha, tum "+fmt(S.dist)+
+        "m pahunche. Ek aur try — is baar pakka! 💪";
     }
     setTimeout(function(){
       over.classList.add("on");
@@ -1211,11 +1493,38 @@ var Runner=(function(){
       }
     },650);
   }
+  function levelComplete(){
+    S.over=true;S.completed=true;
+    var stars=1+(S.coins>=S.cfg.coins?1:0)+(S.near>=S.cfg.near?1:0);
+    completeLevel("runner",S.level,stars);
+    var scoreNow=Math.floor(S.score);
+    best.runner=Math.max(best.runner,scoreNow);
+    $("roScore").textContent=fmt(S.score);$("roCoins").textContent=S.coins;$("roBest").textContent=fmt(best.runner);
+    var over=$("runnerOver");over.classList.add("celebrate");
+    $("runnerTrophy").classList.add("show");
+    $("runnerStars").textContent=starsText(stars);
+    $("runnerOverTitle").innerHTML="🎉 बधाई हो!<span class=\"win-sub\">Level "+S.level+" Poora!</span>";
+    $("runnerOverMsg").textContent=(S.level>=200?"🏆 200 ke 200 level poore — tum Legend ho! ":
+      "Agla level khul gaya! ")+"🪙 "+S.coins+"/"+S.cfg.coins+" coin • 🔥 "+S.near+"/"+S.cfg.near+" near-miss"+
+      (stars<3?" — 3 star ke liye mission bhi poora karo!":" — perfect daud! 🌟");
+    var nb=$("runnerNext");
+    nb.style.display=S.level<200?"":"none";
+    nb.textContent="▶ Agla Level "+(S.level+1);
+    setTimeout(function(){
+      over.classList.add("on");
+      if(active==="runner"){Sound.fanfare();confettiBurst($("runnerConfetti"),120);
+        setTimeout(function(){if(active==="runner")confettiBurst($("runnerConfetti"),70)},950)}
+    },450);
+  }
   function update(dt){
     S.time+=dt;
-    S.speed=Math.min(50,23+S.dist*0.011);
-    S.dist+=S.speed*dt*0.62;
-    S.score+=S.speed*dt*1.15*mult();
+    if(S.slowT>0)S.slowT-=dt;
+    if(S.invT>0)S.invT-=dt;
+    S.speed=Math.min(S.cfg.speed+19,S.cfg.speed+S.dist*0.009);
+    var effSpeed=S.speed*(S.slowT>0?0.52:1);
+    S.dist+=effSpeed*dt*0.62;
+    S.score+=effSpeed*dt*1.15*mult();
+    if(S.dist>=S.cfg.target){updateHUD();levelComplete();return}
     checkMile();
     S.runPhase+=dt*(9+S.speed*0.22);
     if(S.magnet>0)S.magnet-=dt;
@@ -1231,21 +1540,33 @@ var Runner=(function(){
     if(S.slideGrace>0)S.slideGrace-=dt;
     S.poseAir+=((S.jumpY>0.03?1:0)-S.poseAir)*(1-Math.exp(-dt*9));
     S.poseSlide+=((S.sliding>0&&S.jumpY<0.1?1:0)-S.poseSlide)*(1-Math.exp(-dt*11));
-    /* biome */
-    var b=Math.floor(S.dist/420)%BIOMES.length;
-    if(b!==S.biome){S.biome=b;toast($("runnerToast"),BIOMES[b].name);Sound.power()}
+    /* biome level ke zone se aata hai — har 10 level par naya */
     /* spawn */
     S.spawnT-=dt;
-    if(S.spawnT<=0){spawn();S.spawnT=clamp(36/S.speed,0.78,1.5)*rand(0.95,1.2)}
+    if(S.spawnT<=0){spawn();S.spawnT=clamp(36/effSpeed,0.78,1.5)*rand(0.95,1.2)}
     /* move entities */
-    var dz=S.speed*dt,i,e;
+    var dz=effSpeed*dt,i,e;
     for(i=S.obstacles.length-1;i>=0;i--){e=S.obstacles[i];e.z-=dz;
       if(e.z<-6){S.obstacles.splice(i,1);continue}
+      if(!e.counted&&e.z<=-1.7){ /* paas se nikle = near-miss bonus */
+        e.counted=true;
+        if(Math.abs(S.lanePos-e.lane)<1.05){
+          S.near++;S.score+=45*mult();
+          if(S.near===S.cfg.near){toast($("runnerToast"),"🔥 Near-miss mission poora!");Sound.milestone()}
+          else if(S.near%5===0)toast($("runnerToast"),"🔥 Near-miss ×"+S.near+"!");
+        }
+      }
       if(!S.over&&e.z<1.9&&e.z>-1.7&&Math.abs(S.lanePos-e.lane)<0.38){
         var hit=false;
         if(e.type==="train")hit=true;
         else if(e.type==="barrier")hit=S.jumpY<0.30;
         else if(e.type==="overhead")hit=!((S.sliding>0||S.slideGrace>0)&&S.jumpY<0.22);
+        if(hit&&S.invT>0)hit=false;
+        if(hit&&S.shield>0){ /* shield ne bacha liya */
+          S.shield--;S.invT=1.6;S.shake=7;S.obstacles.splice(i,1);
+          Sound.power();toast($("runnerToast"),"🛡️ Shield ne bacha liya! Daud jaari!");
+          confettiBurst($("runnerConfetti"),26);continue;
+        }
         if(hit){crash();return}
       }
     }
@@ -1255,6 +1576,8 @@ var Runner=(function(){
       var magnetGrab=S.magnet>0&&e.kind==="coin"&&e.z<9&&e.z>-2;
       if(e.z<2.8&&e.z>-2.4&&(nearLane||magnetGrab)){
         if(e.kind==="magnet"){S.magnet=7;Sound.power();toast($("runnerToast"),"🧲 Coin Magnet mil gaya!")}
+        else if(e.kind==="shield"){S.shield=1;Sound.power();toast($("runnerToast"),"🛡️ Shield mil gaya — ek takkar maaf!")}
+        else if(e.kind==="slow"){S.slowT=4.5;Sound.power();toast($("runnerToast"),"⏳ Slow-mo! Sab dheere ho gaya!")}
         else{S.coins++;S.score+=25*mult();Sound.coin()}
         S.items.splice(i,1);
       }
@@ -1334,9 +1657,9 @@ var Runner=(function(){
       var e=en.e,pr=proj(e.lane,e.z,W,H),u=W*0.30*pr.p;
       if(en.kind==="item"){
         var cy=pr.y-(0.32+e.y)*u*1.15+Math.sin(S.time*5+e.z)*3*pr.p;
-        if(e.kind==="magnet"){
+        if(e.kind!=="coin"){
           ctx.font=Math.max(14,u*0.72)+"px serif";ctx.textAlign="center";ctx.textBaseline="middle";
-          ctx.fillText("🧲",pr.x,cy);
+          ctx.fillText(e.kind==="magnet"?"🧲":e.kind==="shield"?"🛡️":"⏳",pr.x,cy);
         }else{
           var sq=Math.abs(Math.cos(S.time*4.4+e.z*0.35));
           ctx.beginPath();ctx.ellipse(pr.x,cy,Math.max(2.5,u*0.20*sq),Math.max(3,u*0.24),0,0,7);
@@ -1576,21 +1899,60 @@ var Platform=(function(){
     {name:"🌿 Hari Ghaas Wala Maidan",sky1:"#5ec8ff",sky2:"#d8f7c9",hill:"#5cb85c",hill2:"#3f9e4d",top:"#37d67a",body:"#7a4a21",dark:false},
     {name:"🕳️ Andheri Guffa",sky1:"#14102e",sky2:"#3a2a5e",hill:"#241a45",hill2:"#191233",top:"#8a7bff",body:"#3d2f63",dark:true},
     {name:"❄️ Barf Wala Pahad",sky1:"#7db8e8",sky2:"#eaf7ff",hill:"#cfe9fb",hill2:"#a8d4f5",top:"#ffffff",body:"#5e7fa6",dark:false},
-    {name:"🌋 Lava Wala Ilaka",sky1:"#3a0a0a",sky2:"#8a2a12",hill:"#571b10",hill2:"#3d120b",top:"#ff8a3c",body:"#4a1a10",dark:true}
+    {name:"🌋 Lava Wala Ilaka",sky1:"#3a0a0a",sky2:"#8a2a12",hill:"#571b10",hill2:"#3d120b",top:"#ff8a3c",body:"#4a1a10",dark:true},
+    {name:"☁️ Baadalon Ke Upar",sky1:"#4aa8ff",sky2:"#eaf7ff",hill:"#bfe3ff",hill2:"#8ec9f7",top:"#ffffff",body:"#7d9fc4",dark:false},
+    {name:"🌴 Ghane Jungle",sky1:"#0b3d2a",sky2:"#2e7d4f",hill:"#14532d",hill2:"#0d3a24",top:"#37d67a",body:"#4a2f18",dark:true}
   ];
   var S=null,raf=null,last=0,keys={left:false,right:false};
   function reset(){
-    S={running:true,paused:false,over:false,time:0,cam:0,zone:0,
+    var lvl=Progress.platform.current,cfg=lvlCfg("platform",lvl);
+    S={running:true,paused:false,over:false,completed:false,time:0,cam:0,zone:cfg.zone,
+       level:lvl,cfg:cfg,goalX:cfg.length,goalY:0,keys:[],keysGot:0,
+       gateX:0,gateY:0,gateOpen:false,switchX:0,switchY:0,heartList:[],hurtCount:0,gateToastT:0,standPlat:null,
        px:90,py:200,vx:0,vy:0,w:34,h:48,face:1,onGround:false,jumps:0,inv:0,runPhase:0,
        health:3,score:0,coins:0,combo:1,comboT:0,coyote:0,jumpBuf:0,poseRun:0,poseAir:0,flipT:0,landT:0,platforms:[],coinList:[],enemies:[],genX:-160,groundY:400,scoreMile:0,coinMile:0,comboMile:0};
+    setText("pLevel",lvl+"/200");
+    $("platGoal").textContent=goalText("platform",lvl);
+    $("platNext").style.display="none";$("platStars").textContent="";
     $("platOver").classList.remove("on","celebrate");$("platPaused").classList.remove("on");
     $("platTrophy").classList.remove("show");$("platMile").classList.remove("show");
     $("platConfetti").innerHTML="";
     $("platPause").textContent="⏸";
-    generate(1400);updateHUD();
+    generate(S.cfg.length+1000);
+    setupLevelObjects();
+    updateHUD();
+  }
+  function groundNear(x){
+    var best=null;
+    S.platforms.forEach(function(pl){
+      if(pl.ground&&pl.x+pl.w>x-160&&(!best||Math.abs(pl.x+pl.w/2-x)<Math.abs(best.x+best.w/2-x)))best=pl;
+    });
+    return best;
+  }
+  function setupLevelObjects(){
+    /* jhanda (goal) zameen par */
+    var gp=groundNear(S.goalX);
+    if(gp){S.goalX=clamp(S.goalX,gp.x+90,gp.x+gp.w-70);S.goalY=gp.y}
+    /* gate + switch (switch gate se pehle, dhoondhna padega) */
+    var gatePlat=groundNear(S.goalX*0.72);
+    if(gatePlat){S.gateX=clamp(S.goalX*0.72,gatePlat.x+120,gatePlat.x+gatePlat.w-60);S.gateY=gatePlat.y}
+    var swPlat=groundNear(S.gateX-330);
+    if(swPlat){S.switchX=clamp(S.gateX-330,swPlat.x+50,swPlat.x+swPlat.w-50);S.switchY=swPlat.y}
+    /* chaabiyan — kuch upar wale raaste par, kuch khatre ke paas */
+    var fracs=S.cfg.keys===1?[0.45]:S.cfg.keys===2?[0.3,0.62]:[0.24,0.52,0.86];
+    fracs.forEach(function(fr,idx){
+      var kx=S.goalX*fr,ky=null;
+      var floatBest=null;
+      S.platforms.forEach(function(pl){
+        if(!pl.ground&&Math.abs(pl.x+pl.w/2-kx)<420&&(!floatBest||Math.abs(pl.x+pl.w/2-kx)<Math.abs(floatBest.x+floatBest.w/2-kx)))floatBest=pl;
+      });
+      if(floatBest&&(idx%2===0)){kx=floatBest.x+floatBest.w/2;ky=floatBest.y-46}
+      else{var g2=groundNear(kx);if(g2){kx=clamp(kx,g2.x+60,g2.x+g2.w-60);ky=g2.y-118}}
+      if(ky!==null)S.keys.push({x:kx,y:ky,taken:false});
+    });
   }
   function start(){reset();last=performance.now();if(!raf)raf=requestAnimationFrame(loop);
-    toast($("platToast"),ZONES[0].name)}
+    toast($("platToast"),"🎯 Level "+S.level+" • "+ZONES[S.zone].name)}
   function stop(){if(raf)cancelAnimationFrame(raf);raf=null;if(S)S.running=false;keys.left=keys.right=false}
   function setPause(p){
     if(!S||S.over)return;S.paused=p;
@@ -1601,7 +1963,7 @@ var Platform=(function(){
     var H=cv.clientHeight||420,baseY=H-86;
     while(S.genX<untilX){
       var first=S.platforms.length===0;
-      var w=first?520:rand(240,480);
+      var w=first?520:rand(Math.max(190,260-S.level*0.3),480);
       var y=baseY+rand(-26,18);
       if(first)y=baseY;
       var plat={x:S.genX,y:y,w:w,h:H-y+60,ground:true};
@@ -1609,20 +1971,25 @@ var Platform=(function(){
       /* floating platform + coins */
       if(!first&&Math.random()<0.62){
         var fw=rand(110,180),fx=S.genX+rand(30,Math.max(40,w-fw-30)),fy=y-rand(105,140);
-        S.platforms.push({x:fx,y:fy,w:fw,h:20,ground:false});
-        for(var c=0;c<4;c++)S.coinList.push({x:fx+22+c*(fw-44)/3,y:fy-30,taken:false});
+        var moving=S.level>=3&&Math.random()<0.34;
+        S.platforms.push({x:fx,y:fy,w:fw,h:20,ground:false,
+          baseX:fx,baseY:fy,moveAmp:moving?rand(42,92):0,
+          moveSpeed:rand(0.7,1.25)+Math.min(0.7,S.level*0.004),
+          moveAxis:Math.random()<0.55?"x":"y",phase:rand(0,6.28)});
+        for(var c=0;c<4;c++)S.coinList.push({x:fx+22+c*(fw-44)/3,y:fy-30,taken:false,hidden:Math.random()<0.22});
       }
       /* coin line on ground */
       if(!first&&Math.random()<0.7){
         var cx=S.genX+rand(40,Math.max(60,w-160));
-        for(var c2=0;c2<5;c2++)S.coinList.push({x:cx+c2*34,y:y-42,taken:false});
+        for(var c2=0;c2<5;c2++)S.coinList.push({x:cx+c2*34,y:y-42,taken:false,hidden:Math.random()<0.15});
+        if(Math.random()<0.10)S.heartList.push({x:cx+80,y:y-92,taken:false});
       }
       /* enemy */
-      if(!first&&w>300&&Math.random()<0.72){
+      if(!first&&w>300&&Math.random()<S.cfg.enemyChance){
         S.enemies.push({x:S.genX+w*rand(0.35,0.7),y:y-34,w:38,h:34,
-          min:S.genX+24,max:S.genX+w-62,dir:Math.random()<0.5?-1:1,speed:rand(38,66),alive:true,squash:0});
+          min:S.genX+24,max:S.genX+w-62,dir:Math.random()<0.5?-1:1,speed:rand(38,66)+S.cfg.enemyBonus,alive:true,squash:0});
       }
-      var gap=first?0:rand(62,108);
+      var gap=first?0:rand(60,S.cfg.gapMax);
       /* coin arc over the gap */
       if(gap>0)for(var a=0;a<5;a++)
         S.coinList.push({x:S.genX+w+gap*(a/4),y:y-56-Math.sin(a/4*Math.PI)*52,taken:false});
@@ -1633,6 +2000,9 @@ var Platform=(function(){
     setText("pHearts","♥".repeat(Math.max(0,S.health))+"♡".repeat(Math.max(0,3-S.health)));
     setText("pScore",fmt(S.score));setText("pCoins",String(S.coins));
     setText("pCombo","×"+S.combo+(S.combo>=4?" 🔥":""));
+    setText("platGoal","🎯 Level "+S.level+"/200 • 🔑 "+S.keysGot+"/"+S.cfg.keys+
+      " chaabi  •  🪙 "+S.coins+"/"+S.cfg.coins+"  •  🚪 Gate "+(S.gateOpen?"khula ✅":"band — switch dabao 🔘")+
+      "  •  🏁 Jhanda "+Math.max(0,Math.round((S.goalX-S.px)/50))+"m door");
   }
   function jump(){
     if(!S||S.paused||S.over)return;
@@ -1647,7 +2017,7 @@ var Platform=(function(){
   }
   function hurt(fromX){
     if(S.inv>0||S.over)return;
-    S.health--;S.combo=1;S.comboT=0;Sound.hurt();updateHUD();
+    S.health--;S.hurtCount++;S.combo=1;S.comboT=0;Sound.hurt();updateHUD();
     if(S.health<=0){gameOver();return}
     S.inv=1.6;S.vy=-420;S.vx=(S.px<fromX?-1:1)*260;
     toast($("platToast"),"💔 Ek jaan gayi! "+S.health+" bachi");
@@ -1677,7 +2047,8 @@ var Platform=(function(){
     S.over=true;Sound.crash();
     var prevBest=best.platform,scoreNow=Math.floor(S.score),isRecord=scoreNow>prevBest;
     best.platform=Math.max(best.platform,scoreNow);
-    $("best-platform").textContent=fmt(best.platform);
+    winStreak=0;updateMenuLevels();
+    $("platNext").style.display="none";$("platStars").textContent="☆☆☆";
     $("poScore").textContent=fmt(S.score);$("poCoins").textContent=S.coins;$("poBest").textContent=fmt(best.platform);
     var over=$("platOver");
     if(isRecord){
@@ -1689,8 +2060,7 @@ var Platform=(function(){
     }else{
       over.classList.remove("celebrate");$("platTrophy").classList.remove("show");
       $("platOverTitle").textContent="🌙 Safar khatm!";
-      $("platOverMsg").textContent=S.score>2500?"Kya safar tha! Legend ban gaye! 🔥":
-        S.score>1000?"Bahut door tak gaye, shabash!":"Hoodie wala dost phir try karega!";
+      $("platOverMsg").textContent="Level "+S.level+" adhura raha — chaabi 🔑 aur switch 🔘 yaad rakho. Ek aur try, is baar pakka! 💪";
     }
     setTimeout(function(){
       over.classList.add("on");
@@ -1700,9 +2070,42 @@ var Platform=(function(){
       }
     },550);
   }
+  function levelComplete(){
+    S.over=true;S.completed=true;
+    var stars=1+(S.coins>=S.cfg.coins?1:0)+(S.hurtCount===0?1:0);
+    completeLevel("platform",S.level,stars);
+    S.score+=500*stars;
+    var scoreNow=Math.floor(S.score);
+    best.platform=Math.max(best.platform,scoreNow);
+    $("poScore").textContent=fmt(S.score);$("poCoins").textContent=S.coins;$("poBest").textContent=fmt(best.platform);
+    var over=$("platOver");over.classList.add("celebrate");
+    $("platTrophy").classList.add("show");
+    $("platStars").textContent=starsText(stars);
+    $("platOverTitle").innerHTML="🎉 बधाई हो!<span class=\"win-sub\">Level "+S.level+" Poora!</span>";
+    $("platOverMsg").textContent=(S.level>=200?"🏆 200 ke 200 level poore — tum Legend ho! ":
+      "Agla level khul gaya! ")+"🔑 "+S.keysGot+"/"+S.cfg.keys+" chaabi • 🪙 "+S.coins+"/"+S.cfg.coins+" coin"+
+      (S.hurtCount===0?" • bina jaan gawaye! 🌟":" — 3 star ke liye bina chot khaye pahuncho!");
+    var nb=$("platNext");
+    nb.style.display=S.level<200?"":"none";
+    nb.textContent="▶ Agla Level "+(S.level+1);
+    setTimeout(function(){
+      over.classList.add("on");
+      if(active==="platform"){Sound.fanfare();confettiBurst($("platConfetti"),120);
+        setTimeout(function(){if(active==="platform")confettiBurst($("platConfetti"),70)},950)}
+    },450);
+  }
   function update(dt){
     var H=cv.clientHeight||420;
     S.time+=dt;
+    if(S.gateToastT>0)S.gateToastT-=dt;
+    /* hilte hue platform — sahi time par koodna padega */
+    S.platforms.forEach(function(pl){
+      if(!pl.moveAmp)return;
+      var ox=pl.x,oy=pl.y,off=Math.sin(S.time*pl.moveSpeed+pl.phase)*pl.moveAmp;
+      if(pl.moveAxis==="x"){pl.x=pl.baseX+off;pl.y=pl.baseY}
+      else{pl.y=pl.baseY+off*0.55;pl.x=pl.baseX}
+      if(S.standPlat===pl&&S.onGround){S.px+=pl.x-ox;S.py+=pl.y-oy}
+    });
     if(S.inv>0)S.inv-=dt;
     if(S.comboT>0){S.comboT-=dt;if(S.comboT<=0){S.combo=1;updateHUD()}}
     /* movement */
@@ -1721,12 +2124,12 @@ var Platform=(function(){
     if(Math.abs(S.vx)>24&&S.onGround)S.runPhase+=dt*Math.abs(S.vx)*0.045;
     /* platform landing */
     var wasGround=S.onGround,vyBefore=S.vy;
-    S.onGround=false;
+    S.onGround=false;S.standPlat=null;
     for(var i=0;i<S.platforms.length;i++){
       var p=S.platforms[i];
       if(S.px+S.w>p.x+2&&S.px<p.x+p.w-2){
         if(S.vy>=0&&prevBottom<=p.y+18&&S.py+S.h>=p.y){
-          S.py=p.y-S.h;S.vy=0;S.onGround=true;S.jumps=0;
+          S.py=p.y-S.h;S.vy=0;S.onGround=true;S.jumps=0;S.standPlat=p;
         }
       }
     }
@@ -1742,7 +2145,7 @@ var Platform=(function(){
     S.poseRun+=((S.onGround&&Math.abs(S.vx)>30?1:0)-S.poseRun)*(1-Math.exp(-dt*8));
     /* fell in a gap */
     if(S.py>H+90){
-      S.health--;S.combo=1;Sound.hurt();updateHUD();
+      S.health--;S.hurtCount++;S.combo=1;Sound.hurt();updateHUD();
       if(S.health<=0){gameOver();return}
       var target=null;
       for(var j=0;j<S.platforms.length;j++){
@@ -1760,9 +2163,7 @@ var Platform=(function(){
     S.platforms=S.platforms.filter(function(p){return p.x+p.w>S.cam-260});
     S.coinList=S.coinList.filter(function(c){return !c.taken&&c.x>S.cam-200});
     S.enemies=S.enemies.filter(function(e){return e.x>S.cam-260&&(e.alive||e.squash>0)});
-    /* zone */
-    var z=Math.floor(S.px/1500)%ZONES.length;
-    if(z!==S.zone){S.zone=z;toast($("platToast"),ZONES[z].name);Sound.power()}
+    /* zone level se aata hai — har 10 level par naya */
     S.score+=Math.max(0,S.vx)*dt*0.14*S.combo;
     /* coins */
     var pcx=S.px+S.w/2,pcy=S.py+S.h/2;
@@ -1786,6 +2187,42 @@ var Platform=(function(){
         }else hurt(e.x+e.w/2);
       }
     });
+    /* chaabi */
+    S.keys.forEach(function(k){
+      if(!k.taken&&Math.abs(k.x-pcx)<42&&Math.abs(k.y-pcy)<52){
+        k.taken=true;S.keysGot++;S.score+=200;Sound.power();
+        toast($("platToast"),"🔑 Chaabi mil gayi! ("+S.keysGot+"/"+S.cfg.keys+")");
+        confettiBurst($("platConfetti"),30);updateHUD();
+      }
+    });
+    /* dil (extra jaan) */
+    S.heartList.forEach(function(ht){
+      if(!ht.taken&&Math.abs(ht.x-pcx)<38&&Math.abs(ht.y-pcy)<48){
+        ht.taken=true;
+        if(S.health<3){S.health++;toast($("platToast"),"❤️ Ek jaan aur mil gayi!")}
+        else{S.score+=150;toast($("platToast"),"❤️ Jaan poori hai — +150 score!")}
+        Sound.power();updateHUD();
+      }
+    });
+    /* switch dabao to gate khulega */
+    if(!S.gateOpen&&S.onGround&&Math.abs(pcx-S.switchX)<42&&Math.abs((S.py+S.h)-S.switchY)<30){
+      S.gateOpen=true;S.score+=150;Sound.power();
+      toast($("platToast"),"🔘 Switch daba! Gate khul gaya! 🚪");
+      confettiBurst($("platConfetti"),36);updateHUD();
+    }
+    /* band gate rokega */
+    if(!S.gateOpen&&S.px+S.w>S.gateX&&S.px<S.gateX+26&&S.py+S.h>S.gateY-300){
+      S.px=S.gateX-S.w-2;if(S.vx>0)S.vx=0;
+      if(S.gateToastT<=0){S.gateToastT=2.4;
+        toast($("platToast"),"🚪 Gate band hai! Peeche switch 🔘 dabao!");Sound.hurt()}
+    }
+    /* jhanda = level poora (chaabi zaroor chahiye) */
+    if(!S.over&&S.px+S.w>=S.goalX){
+      if(S.keysGot>=S.cfg.keys){levelComplete();return}
+      S.px=S.goalX-S.w-4;if(S.vx>0)S.vx=0;
+      if(S.gateToastT<=0){S.gateToastT=2.4;
+        toast($("platToast"),"🔒 Jhanda band hai — pehle "+(S.cfg.keys-S.keysGot)+" chaabi aur lao!");Sound.hurt()}
+    }
     if(!S.over)checkMiles();
     updateHUD();
   }
@@ -1827,13 +2264,21 @@ var Platform=(function(){
       rr(ctx,x,p.y,p.w,p.h,10);ctx.fillStyle=Z.body;ctx.fill();
       ctx.fillStyle="rgba(0,0,0,.16)";
       for(var d=0;d<p.w;d+=46)if(p.ground)ctx.fillRect(x+d+10,p.y+34,16,9);
-      rr(ctx,x-2,p.y-4,p.w+4,20,9);ctx.fillStyle=Z.top;ctx.fill();
+      rr(ctx,x-2,p.y-4,p.w+4,20,9);ctx.fillStyle=p.moveAmp?"#ffc93c":Z.top;ctx.fill();
+      if(p.moveAmp){ctx.fillStyle="#5b2c00";ctx.font="900 13px Nunito";ctx.textAlign="center";
+        ctx.fillText(p.moveAxis==="x"?"◀ ▶":"▲ ▼",x+p.w/2,p.y+7)}
       if(S.zone===3){ctx.fillStyle="#ffc93c";
         for(var lv=14;lv<p.w;lv+=58){ctx.beginPath();ctx.arc(x+lv,p.y+6,4+Math.sin(S.time*6+lv)*1.4,0,7);ctx.fill()}}
     });
     /* coins */
     S.coinList.forEach(function(cn){
       var x=cn.x-cam;if(x<-30||x>W+30)return;
+      if(cn.hidden&&Math.hypot(cn.x-(S.px+S.w/2),cn.y-(S.py+S.h/2))>150){
+        /* chhupa coin — paas jaane par dikhega, sirf halki chamak */
+        ctx.globalAlpha=0.35+0.3*Math.sin(S.time*5+cn.x);
+        ctx.fillStyle="#fff3c9";ctx.font="900 13px Nunito";ctx.textAlign="center";
+        ctx.fillText("✦",x,cn.y);ctx.globalAlpha=1;return;
+      }
       var sq=Math.abs(Math.cos(S.time*4.6+cn.x*0.05));
       ctx.beginPath();ctx.ellipse(x,cn.y+Math.sin(S.time*3+cn.x*0.04)*3,Math.max(2.5,11*sq),12,0,0,7);
       ctx.fillStyle="#ffc93c";ctx.fill();
@@ -1868,6 +2313,59 @@ var Platform=(function(){
       }
       ctx.restore();
     });
+    /* switch + gate + chaabi + dil + jhanda */
+    (function(){
+      var sx=S.switchX-cam;
+      if(sx>-60&&sx<W+60){
+        ctx.fillStyle="#3a3a72";ctx.fillRect(sx-26,S.switchY-12,52,12);
+        ctx.beginPath();ctx.ellipse(sx,S.switchY-12,20,S.gateOpen?5:11,0,Math.PI,0);
+        ctx.fillStyle=S.gateOpen?"#37d67a":"#ff3d6e";ctx.fill();
+        ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.stroke();
+        ctx.font="17px serif";ctx.textAlign="center";ctx.fillText("🔘",sx,S.switchY-34+Math.sin(S.time*4)*3);
+      }
+      var gx=S.gateX-cam;
+      if(gx>-80&&gx<W+80){
+        if(!S.gateOpen){
+          ctx.fillStyle="rgba(20,16,60,.88)";ctx.fillRect(gx,S.gateY-300,26,300);
+          ctx.strokeStyle="#ffc93c";ctx.lineWidth=4;
+          for(var bar=0;bar<4;bar++){ctx.beginPath();
+            ctx.moveTo(gx+4+bar*6,S.gateY-300);ctx.lineTo(gx+4+bar*6,S.gateY);ctx.stroke()}
+          ctx.strokeStyle="#ff3d6e";ctx.lineWidth=6;
+          ctx.beginPath();ctx.moveTo(gx-3,S.gateY-84);ctx.lineTo(gx+29,S.gateY-84);ctx.stroke();
+          ctx.font="24px serif";ctx.textAlign="center";ctx.fillText("🔒",gx+13,S.gateY-312);
+        }else{
+          ctx.fillStyle="rgba(55,214,122,.5)";ctx.fillRect(gx,S.gateY-300,26,14);
+          ctx.font="20px serif";ctx.textAlign="center";ctx.fillText("✅",gx+13,S.gateY-312);
+        }
+      }
+      S.keys.forEach(function(k){
+        if(k.taken)return;var kx=k.x-cam;if(kx<-50||kx>W+50)return;
+        var bobY=Math.sin(S.time*3.4+k.x)*6;
+        ctx.beginPath();ctx.arc(kx,k.y+bobY,27+Math.sin(S.time*5)*3,0,7);
+        ctx.fillStyle="rgba(255,201,60,.30)";ctx.fill();
+        ctx.font="36px serif";ctx.textAlign="center";ctx.textBaseline="middle";
+        ctx.fillText("🔑",kx,k.y+bobY);
+      });
+      S.heartList.forEach(function(ht){
+        if(ht.taken)return;var hx=ht.x-cam;if(hx<-50||hx>W+50)return;
+        ctx.font="30px serif";ctx.textAlign="center";ctx.textBaseline="middle";
+        ctx.fillText("❤️",hx,ht.y+Math.sin(S.time*3.8+ht.x)*5);
+      });
+      var fx=S.goalX-cam;
+      if(fx>-90&&fx<W+90){
+        ctx.strokeStyle="#f5f3ff";ctx.lineWidth=6;ctx.lineCap="round";
+        ctx.beginPath();ctx.moveTo(fx,S.goalY);ctx.lineTo(fx,S.goalY-168);ctx.stroke();
+        var wave=Math.sin(S.time*6)*5;
+        ctx.beginPath();ctx.moveTo(fx,S.goalY-168);
+        ctx.quadraticCurveTo(fx+34,S.goalY-158+wave,fx+64,S.goalY-146+wave);
+        ctx.quadraticCurveTo(fx+34,S.goalY-134+wave,fx,S.goalY-122);
+        ctx.closePath();ctx.fillStyle=S.keysGot>=S.cfg.keys?"#37d67a":"#ff8a3c";ctx.fill();
+        ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.stroke();
+        ctx.font="22px serif";ctx.textAlign="center";
+        ctx.fillText(S.keysGot>=S.cfg.keys?"🏁":"🔒",fx+30,S.goalY-138+wave);
+        ctx.beginPath();ctx.arc(fx,S.goalY-174,8,0,7);ctx.fillStyle="#ffc93c";ctx.fill();
+      }
+    })();
     /* player */
     drawPlayer(ctx,S.px-cam,S.py);
     /* combo fever bar */
@@ -2046,7 +2544,8 @@ var Platform=(function(){
 var Snake=(function(){
   var SNAKES={99:80,95:75,93:73,87:24,64:60,62:19,56:53,49:11,47:26,16:6};
   var LADDERS={2:38,7:14,8:31,15:34,21:42,28:84,36:44,51:67,71:91,80:100};
-  var S={pos:[1,1],turn:0,mode:"cpu",busy:false,over:false,entered:false,rolls:[0,0]};
+  var S={pos:[1,1],turn:0,mode:"cpu",busy:false,over:false,entered:false,rolls:[0,0],
+         level:1,cfg:null,shields:[1,1],choices:null};
   var DOTS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
   function cellXY(n){
     var row=Math.floor((n-1)/10),raw=(n-1)%10;
@@ -2106,26 +2605,53 @@ var Snake=(function(){
   }
   function names(){return S.mode==="cpu"?["Tum","Computer"]:["Player 1","Player 2"]}
   function msg(t){$("slMsg").textContent=t}
+  function updateShieldInfo(){
+    $("shieldInfo").textContent="🛡️ Saanp-Shield — "+names()[0]+": "+S.shields[0]+
+      "  •  "+names()[1]+": "+S.shields[1]+"  (saanp kaate to shield bachayega)";
+  }
   function reset(keepMsg){
+    S.level=Progress.snake.current;S.cfg=lvlCfg("snake",S.level);
     S.pos=[1,1];S.turn=0;S.busy=false;S.over=false;S.rolls=[0,0];
+    S.shields=[S.cfg.shields,S.cfg.shields];S.choices=null;
     $("slWin").classList.remove("on","celebrate");$("winFx").innerHTML="";
     $("slTrophy").classList.remove("show");
+    $("slNext").style.display="none";$("slStars").textContent="";
+    $("diceChoice").style.display="none";
+    $("snakeGoal").textContent=goalText("snake",S.level);
     $("name1").textContent=names()[0];$("name2").textContent=names()[1];
     $("rollBtn").disabled=false;
-    $("rollBtn").textContent="🎲 "+names()[0]+" — pasa phenko";
-    drawDice(6);placeTokens();
-    if(!keepMsg)msg(names()[0]+" ki baari hai — pasa phenko!");
+    $("rollBtn").textContent="🎲 "+names()[0]+" — do pase phenko";
+    drawDice(6);placeTokens();updateShieldInfo();
+    if(!keepMsg)msg("Level "+S.level+" shuru! "+names()[0]+" ki baari — do pase phenko, sahi wala chunno!");
   }
   function enter(){
-    if(!S.entered){buildBoard();S.entered=true;reset()}
-    else placeTokens();
+    if(!S.entered){buildBoard();S.entered=true}
+    if(!S.busy)reset();else placeTokens();
+  }
+  /* pasa chunne se pehle nateeja dikhao — yahi dimaag wala khel hai */
+  function outcome(pos,n){
+    var t=pos+n;
+    if(t>100)return{dest:pos,score:-60,label:"100 se aage — wahin rukoge ⏸️"};
+    if(t===100)return{dest:100,score:1000,label:"100! Jeet jaoge 🏆"};
+    if(LADDERS[t])return{dest:LADDERS[t],score:LADDERS[t]+120,label:t+" → 🪜 seedhi se "+LADDERS[t]+"!"};
+    if(SNAKES[t])return{dest:SNAKES[t],score:SNAKES[t]-120,label:t+" → 🐍 saanp "+SNAKES[t]+" par gira dega!"};
+    return{dest:t,score:t,label:t+" number par pahuncho ge"};
   }
   function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
   function win(who){
     S.over=true;S.busy=false;
     var nm=names()[who];
     var humanWin=S.mode==="2p"||who===0; /* computer jeete to jhoothi badhai nahi */
-    if(who===0){best.snakeWins++;$("best-snake").textContent=best.snakeWins}
+    if(who===0)best.snakeWins++;
+    var levelDone=S.mode==="cpu"&&who===0,stars=0;
+    if(levelDone){
+      stars=1+(S.pos[1]<60?1:0)+(S.rolls[0]<=26?1:0);
+      completeLevel("snake",S.level,stars);
+    }else if(S.mode==="cpu"){winStreak=0;updateMenuLevels()}
+    $("slStars").textContent=levelDone?starsText(stars):"☆☆☆";
+    var nb=$("slNext");
+    nb.style.display=(levelDone&&S.level<200)?"":"none";
+    nb.textContent="▶ Agla Level "+(S.level+1);
     $("slWinWinner").textContent=nm;
     $("slWinRolls").textContent=S.rolls[who];
     $("slWinTotal").textContent=S.rolls[0]+S.rolls[1];
@@ -2135,7 +2661,9 @@ var Snake=(function(){
       trophy.textContent="🏆";trophy.classList.add("show");
       $("slWinTitle").innerHTML="🎉 बधाई हो!<span class=\"win-sub\">Badhaai Ho! "+nm+" Jeet Gaye!</span>";
       $("slWinMsg").textContent=S.mode==="cpu"
-        ?"Computer ko hara diya — 100 tak sabse pehle pahunche, kya baat hai! 🎉"
+        ?(S.level>=200?"🏆 200 ke 200 level poore — tum Legend ho! ":
+          "Level "+S.level+" poora, agla level khul gaya! ")+
+          "Computer "+S.pos[1]+" par reh gaya, tumne "+S.rolls[0]+" pase me jeet liya! 🎉"
         :nm+" 100 tak sabse pehle pahuncha — dost ko hara diya! 🎉";
       Sound.fanfare();
       confettiBurst($("winFx"),130);
@@ -2145,22 +2673,44 @@ var Snake=(function(){
       over.classList.remove("celebrate");
       trophy.textContent="🤖";trophy.classList.add("show");
       $("slWinTitle").textContent="🤖 Computer jeet gaya!";
-      $("slWinMsg").textContent="Koi baat nahi — ek baar aur try karo, agli baar jeet tumhari hogi! 💪";
+      $("slWinMsg").textContent="Level "+S.level+" adhura raha. Pasa chunte time saanp 🐍 wali jagah se bacho — ek aur try! 💪";
       Sound.snake();
     }
     placeTokens();
     setTimeout(function(){over.classList.add("on")},500);
   }
-  async function roll(){
-    if(S.busy||S.over)return;
-    if(S.mode==="cpu"&&S.turn===1)return;
-    await doRoll();
+  function twoDice(){
+    var a=irand(1,6),b=irand(1,6);
+    if(a===b)b=a%6+1;
+    return[a,b];
   }
-  async function doRoll(){
+  async function roll(){
+    if(S.busy||S.over||S.choices)return;
+    if(S.mode==="cpu"&&S.turn===1)return;
+    Sound.ensure();Sound.dice();
+    var opts=twoDice();S.choices=opts;
+    var who=S.turn;
+    $("rollBtn").disabled=true;
+    $("rollBtn").textContent="🧠 "+names()[who]+", kaunsa pasa chunoge?";
+    ["diceA","diceB"].forEach(function(id,idx){
+      var o=outcome(S.pos[who],opts[idx]);
+      $(id).textContent="🎲 Pasa "+(idx===0?"A":"B")+": "+opts[idx]+"\n"+o.label;
+    });
+    $("diceChoice").style.display="block";
+    msg("Dimaag lagao! Saanp se bacho, seedhi pakdo — ek pasa chunno 👇");
+  }
+  async function chooseDice(idx){
+    if(!S.choices||S.busy||S.over)return;
+    var n=S.choices[idx];S.choices=null;
+    $("diceChoice").style.display="none";
+    Sound.click();
+    await doRoll(n);
+  }
+  async function doRoll(forced){
     S.busy=true;$("rollBtn").disabled=true;Sound.ensure();Sound.dice();
     var dice=$("dice");dice.classList.add("rolling");
     for(var i=0;i<9;i++){drawDice(irand(1,6));await wait(75)}
-    var n=irand(1,6);drawDice(n);dice.classList.remove("rolling");
+    var n=forced||irand(1,6);drawDice(n);dice.classList.remove("rolling");
     var who=S.turn,nm=names()[who],from=S.pos[who],target=from+n;
     S.rolls[who]++;
     if(target>100){
@@ -2181,9 +2731,15 @@ var Snake=(function(){
         if(up===100){win(who);return}
       }else if(SNAKES[S.pos[who]]){
         var down=SNAKES[S.pos[who]];
-        msg("🐍 Aiyo! Saanp ne kaata — "+nm+" "+S.pos[who]+" se "+down+" par fisal gaya!");
-        Sound.snake();await wait(460);
-        S.pos[who]=down;placeTokens();await wait(800);
+        if(S.shields[who]>0){
+          S.shields[who]--;updateShieldInfo();
+          msg("🛡️ Saanp ne kaata, par Shield ne "+nm+" ko bacha liya! "+S.pos[who]+" par hi rahe!");
+          Sound.power();confettiBurst($("winFx"),30);await wait(1100);
+        }else{
+          msg("🐍 Aiyo! Saanp ne kaata — "+nm+" "+S.pos[who]+" se "+down+" par fisal gaya!");
+          Sound.snake();await wait(460);
+          S.pos[who]=down;placeTokens();await wait(800);
+        }
       }
     }
     if(n===6&&!S.over){
@@ -2196,16 +2752,26 @@ var Snake=(function(){
     if(S.over)return;
     if(S.mode==="cpu"&&S.turn===1){
       $("rollBtn").disabled=true;$("rollBtn").textContent="🤖 Computer soch raha hai…";
-      msg("Computer ki baari hai…");
+      msg("Computer ki baari hai — wo bhi do pase me se chunega…");
       await wait(950);
-      if(active==="snake"&&!S.over)await doRoll();
+      if(active==="snake"&&!S.over){
+        var opts=twoDice();
+        var oa=outcome(S.pos[1],opts[0]),ob=outcome(S.pos[1],opts[1]);
+        var bestIdx=oa.score>=ob.score?0:1;
+        var pickIdx=Math.random()<S.cfg.smart?bestIdx:irand(0,1);
+        msg("🤖 Computer ko "+opts[0]+" aur "+opts[1]+" aaye — usne "+opts[pickIdx]+" chuna!");
+        await wait(800);
+        if(active==="snake"&&!S.over)await doRoll(opts[pickIdx]);
+      }
     }else{
       $("rollBtn").disabled=false;
-      $("rollBtn").textContent="🎲 "+names()[S.turn]+" — pasa phenko";
-      if(n!==6)msg(names()[S.turn]+" ki baari hai — pasa phenko!");
+      $("rollBtn").textContent="🎲 "+names()[S.turn]+" — do pase phenko";
+      if(n!==6)msg(names()[S.turn]+" ki baari hai — do pase phenko, sahi wala chunno!");
     }
   }
   $("rollBtn").addEventListener("click",roll);
+  $("diceA").addEventListener("click",function(){chooseDice(0)});
+  $("diceB").addEventListener("click",function(){chooseDice(1)});
   $("slReset").addEventListener("click",function(){if(!S.busy){Sound.click();reset()}});
   $("slAgain").addEventListener("click",function(){Sound.click();reset()});
   function setMode(m){
@@ -2237,7 +2803,9 @@ document.addEventListener("keydown",function(e){
     else if(k==="ArrowUp"||k==="w"||k==="W"||k===" ")Platform.jump();
     else if(k==="p"||k==="P"||k==="Escape")Platform.setPause(!Platform.isPaused());
   }else if(active==="snake"){
-    if(k===" "||k==="Enter")$("rollBtn").click();
+    if(k==="1")$("diceA").click();
+    else if(k==="2")$("diceB").click();
+    else if(k===" "||k==="Enter")$("rollBtn").click();
   }
 });
 document.addEventListener("keyup",function(e){
