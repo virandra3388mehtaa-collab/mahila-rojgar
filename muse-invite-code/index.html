@@ -1,0 +1,108 @@
+<!-- Muse Invite Code India Board — Blogger Page/Post ke HTML view me paste karo.
+     Pehle neeche SCRIPT_URL me Apps Script Web App ka URL dalo. -->
+<div id="muse-board" style="font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:16px;color:#17202a">
+  <div style="background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;border-radius:20px;padding:26px 20px;text-align:center">
+    <div style="font-size:34px;font-weight:900;line-height:1.15">Muse India me aa gaya! 🇮🇳</div>
+    <p style="font-size:17px;margin:12px 0 0">Apna personal AI agent. Neeche invite code copy karo, ya apna code share karo — dono ko <b>1 billion Muse tokens</b> milenge.</p>
+  </div>
+
+  <div style="background:#fff7d6;border:3px solid #f5b301;border-radius:18px;padding:20px;margin:18px 0;text-align:center">
+    <div style="font-weight:800;color:#8a6100;letter-spacing:.06em">⭐ FEATURED CODE — RAJAN KUMAR</div>
+    <div style="font-size:44px;font-weight:900;letter-spacing:.12em;margin:8px 0">GM5NMD</div>
+    <button type="button" onclick="museCopy('GM5NMD',this)" style="background:#16a34a;color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:800;cursor:pointer">📋 Code Copy Karo</button>
+    <div style="margin-top:10px;color:#555">Uses limited hain — jaldi use karo.</div>
+  </div>
+
+  <div style="background:#f3f6ff;border-radius:18px;padding:20px;margin:18px 0">
+    <h2 style="margin:0 0 12px;font-size:24px">✍️ Apna Code Share Karo</h2>
+    <label style="display:block;font-weight:700;margin:10px 0 6px">Tumhara naam</label>
+    <input id="mb-name" type="text" maxlength="40" placeholder="Jaise: Rahul Sharma" style="width:100%;box-sizing:border-box;padding:14px;font-size:17px;border:2px solid #c7d2fe;border-radius:12px" />
+    <label style="display:block;font-weight:700;margin:14px 0 6px">Tumhara 6-character invite code</label>
+    <input id="mb-code" type="text" maxlength="6" placeholder="ABC123" style="width:100%;box-sizing:border-box;padding:14px;font-size:20px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;border:2px solid #c7d2fe;border-radius:12px" />
+    <button type="button" id="mb-submit" onclick="museSubmit()" style="width:100%;margin-top:16px;background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;border:0;border-radius:999px;padding:16px;font-size:18px;font-weight:900;cursor:pointer">🚀 Board Par Code Lagao</button>
+    <div id="mb-msg" style="margin-top:12px;font-weight:700;text-align:center"></div>
+  </div>
+
+  <h2 style="font-size:24px;margin:24px 0 10px">🎁 Sabke Invite Codes <span id="mb-count" style="color:#6d28d9"></span></h2>
+  <input id="mb-search" type="search" placeholder="🔍 Naam ya code dhundho…" oninput="museRender()" style="width:100%;box-sizing:border-box;padding:14px;font-size:17px;border:2px solid #ddd;border-radius:12px;margin-bottom:14px" />
+  <div id="mb-list"><p style="text-align:center;color:#666">Codes load ho rahe hain…</p></div>
+
+  <div style="background:#ecfdf5;border-radius:18px;padding:20px;margin:22px 0">
+    <h2 style="margin:0 0 12px;font-size:24px">📱 Code Kaise Use Karein?</h2>
+    <ol style="font-size:17px;line-height:1.7;margin:0;padding-left:22px">
+      <li><a href="https://muse.ai/join" target="_blank" rel="noopener"><b>muse.ai/join</b></a> par jaakar join karo.</li>
+      <li>Joining ke <b>48 ghante ke andar</b> code redeem karo.</li>
+      <li>App: <b>Settings &gt; Redeem token</b></li>
+      <li>Web: <b>Settings &gt; General &gt; Usage &gt; Redeem invite code</b></li>
+    </ol>
+    <p style="margin:12px 0 0;color:#444">Code kaam na kare to list se dusra code try karo — har code ke uses limited hote hain.</p>
+  </div>
+  <p style="text-align:center;color:#777;font-size:14px">Ye community board hai. Apna sahi code hi dalo — galat code dusron ka time kharab karega.</p>
+</div>
+
+<script>
+var SCRIPT_URL = 'PASTE_APPS_SCRIPT_WEB_APP_URL_YAHAN';
+var museCodes = [{name:'Rajan Kumar',code:'GM5NMD',created_at:'',featured:true}];
+function museCopy(code, btn){
+  function done(){ if(btn){var t=btn.textContent; btn.textContent='✅ Copy Ho Gaya!'; setTimeout(function(){btn.textContent=t;},1800);} }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(done).catch(function(){museFallbackCopy(code);done();}); }
+  else { museFallbackCopy(code); done(); }
+}
+function museFallbackCopy(code){
+  var ta=document.createElement('textarea'); ta.value=code; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+}
+function museRender(){
+  var q=(document.getElementById('mb-search').value||'').trim().toLowerCase();
+  var list=document.getElementById('mb-list'); list.innerHTML='';
+  var shown=0;
+  museCodes.forEach(function(item){
+    if(q && item.name.toLowerCase().indexOf(q)<0 && item.code.toLowerCase().indexOf(q)<0) return;
+    shown++;
+    var card=document.createElement('div');
+    card.style.cssText='display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:2px solid '+(item.featured?'#f5b301':'#e5e7eb')+';border-radius:16px;padding:16px;margin:0 0 12px';
+    var left=document.createElement('div'); left.style.cssText='flex:1;min-width:180px';
+    var code=document.createElement('div'); code.textContent=(item.featured?'⭐ ':'')+item.code;
+    code.style.cssText='font-size:28px;font-weight:900;letter-spacing:.1em';
+    var meta=document.createElement('div'); meta.textContent=item.name+(item.created_at?' • '+item.created_at:'');
+    meta.style.cssText='color:#666;margin-top:4px';
+    left.appendChild(code); left.appendChild(meta);
+    var btn=document.createElement('button'); btn.type='button'; btn.textContent='📋 Copy';
+    btn.style.cssText='background:#16a34a;color:#fff;border:0;border-radius:999px;padding:13px 24px;font-size:17px;font-weight:800;cursor:pointer';
+    btn.onclick=(function(c,b){return function(){museCopy(c,b);};})(item.code,btn);
+    card.appendChild(left); card.appendChild(btn); list.appendChild(card);
+  });
+  document.getElementById('mb-count').textContent='('+museCodes.length+')';
+  if(!shown){ list.innerHTML='<p style="text-align:center;color:#666">Koi code nahi mila. Search badal kar dekho.</p>'; }
+}
+function museLoad(){
+  if(SCRIPT_URL.indexOf('PASTE_')===0){ museRender(); return; }
+  fetch(SCRIPT_URL).then(function(r){return r.json();}).then(function(d){
+    if(d && d.ok && d.codes && d.codes.length){ museCodes=d.codes; }
+    museRender();
+  }).catch(function(){ museRender(); });
+}
+function museSubmit(){
+  var name=document.getElementById('mb-name').value.trim();
+  var code=document.getElementById('mb-code').value.trim().toUpperCase();
+  var msg=document.getElementById('mb-msg'); var btn=document.getElementById('mb-submit');
+  function fail(t){ msg.style.color='#dc2626'; msg.textContent=t; }
+  if(name.length<2){ fail('Pehle apna naam likho.'); return; }
+  if(!/^[A-Z0-9]{6}$/.test(code)){ fail('Code 6 character ka hona chahiye (A-Z, 0-9).'); return; }
+  if(museCodes.some(function(i){return i.code===code;})){ fail('Ye code pehle se board par hai.'); return; }
+  if(SCRIPT_URL.indexOf('PASTE_')===0){ fail('Board abhi setup ho raha hai, thodi der me try karo.'); return; }
+  btn.disabled=true; btn.textContent='Lag raha hai…'; msg.textContent='';
+  var body=new URLSearchParams(); body.append('name',name); body.append('code',code);
+  fetch(SCRIPT_URL,{method:'POST',body:body}).then(function(r){return r.json();}).then(function(d){
+    btn.disabled=false; btn.textContent='🚀 Board Par Code Lagao';
+    if(d && d.ok){
+      msg.style.color='#16a34a'; msg.textContent='✅ Tumhara code board par lag gaya!';
+      document.getElementById('mb-code').value=''; museLoad();
+    } else { fail((d && d.error) || 'Code nahi laga. Dobara try karo.'); }
+  }).catch(function(){
+    btn.disabled=false; btn.textContent='🚀 Board Par Code Lagao';
+    fail('Net ki dikkat hai. Dobara try karo.');
+  });
+}
+museLoad();
+</script>
