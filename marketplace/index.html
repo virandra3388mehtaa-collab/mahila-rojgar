@@ -247,7 +247,7 @@
         <input class="search" id="search" type="search" placeholder="Product khojo — jaise: Physics, Varnamala, Calendar…" aria-label="Product khojo" />
         <div class="chips" role="group" aria-label="Category chuno">
           <button class="chip" type="button" data-cat="all" aria-pressed="true">Sab product</button>
-          <button class="chip" type="button" data-cat="notes" aria-pressed="false">Class 9 Notes</button>
+          <button class="chip" type="button" data-cat="notes" aria-pressed="false">Exam Notes (Young)</button>
           <button class="chip" type="button" data-cat="kids" aria-pressed="false">Baccho ke liye</button>
           <button class="chip" type="button" data-cat="templates" aria-pressed="false">Biodata &amp; Calendar</button>
           <button class="chip" type="button" data-cat="design" aria-pressed="false">Wallpaper</button>
@@ -383,13 +383,25 @@ var emptyMsg = document.getElementById("empty");
 var activeCat = "all";
 var query = "";
 
+var CAT_ORDER = ["notes","kids","templates","design"];
+var CAT_LABEL = {notes:"\uD83C\uDF93 Exam Notes (Young) \u2014 SSC / Railway / Police / Class 9", kids:"\uD83E\uDDF8 Bacchon ki Books", templates:"\uD83D\uDC8C Biodata & Calendar", design:"\uD83D\uDDBC Wallpaper"};
 function render(){
   grid.innerHTML = "";
   var shown = 0;
-  PRODUCTS.forEach(function(p, i){
+  var lastCat = "";
+  var ordered = PRODUCTS.map(function(p,i){return {p:p,i:i};}).sort(function(a,b){return CAT_ORDER.indexOf(a.p.cat)-CAT_ORDER.indexOf(b.p.cat);});
+  ordered.forEach(function(entry){
+    var p = entry.p, i = entry.i;
     if (activeCat !== "all" && p.cat !== activeCat) return;
     if (query && (p.title + " " + p.desc).toLowerCase().indexOf(query) === -1) return;
     shown++;
+    if (activeCat === "all" && !query && p.cat !== lastCat){
+      lastCat = p.cat;
+      var head = document.createElement("h3");
+      head.textContent = CAT_LABEL[p.cat] || p.cat;
+      head.style.cssText = "grid-column:1/-1;margin:18px 0 2px;font-size:1.35rem";
+      grid.appendChild(head);
+    }
     var card = document.createElement("article");
     card.className = "card";
     card.innerHTML =
