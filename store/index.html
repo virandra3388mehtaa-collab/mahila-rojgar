@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Chhotu Study Books — Hindi 3D Exam Notes, Bacchon ki Books, Flower Phoenix Wallpapers. Kam daam, FREE sample ke saath.">
+<link rel="icon" href="data:,">
+<title>Chhotu Study Books Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Hind',system-ui,sans-serif;color:#1a1200;
+  background:
+    radial-gradient(120% 60% at 85% -5%, rgba(255,255,140,.85), transparent 55%),
+    radial-gradient(90% 50% at -10% 35%, rgba(255,140,0,.35), transparent 60%),
+    linear-gradient(165deg,#ffe81a 0%,#ffd400 34%,#ffb300 68%,#ff9500 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 10px}
+
+/* ---------- profile ---------- */
+.profile{text-align:center;padding:14px 6px 6px}
+.logo{
+  width:148px;height:148px;margin:0 auto 14px;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,#3a3a3a,#0d0d0d 68%);
+  border:4px solid #111;box-shadow:5px 6px 0 rgba(0,0,0,.85);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;
+}
+.logo svg{width:64px;height:48px}
+.logo .csb{font-family:'Baloo 2',cursive;font-weight:800;font-size:21px;letter-spacing:3px;color:#ffd400;line-height:1}
+.logo .tag{font-size:9.5px;letter-spacing:4px;color:#fff;opacity:.9}
+h1{font-family:'Baloo 2',cursive;font-size:34px;font-weight:800;line-height:1.15}
+.bio{font-size:16.5px;font-weight:500;margin:6px auto 4px;max-width:420px;line-height:1.45}
+.bio b{background:#111;color:#ffd400;padding:0 8px;border-radius:6px;white-space:nowrap}
+.trust{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
+.trust span{background:rgba(255,255,255,.85);border:1.5px solid #111;border-radius:999px;padding:4px 13px;font-size:13.5px;font-weight:600;box-shadow:2px 2px 0 #111}
+.shortcuts{display:flex;gap:26px;justify-content:center;margin:20px 0 6px}
+.shortcut{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600;font-size:14px;min-width:64px}
+.shortcut .circ{
+  width:66px;height:66px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  border:2.5px solid #111;box-shadow:3px 3px 0 #111;transition:transform .15s;
+}
+.shortcut:active .circ{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+.circ.pin{background:radial-gradient(circle at 32% 28%,#ff5a5a,#c8001e 72%)}
+.circ.fb{background:radial-gradient(circle at 32% 28%,#4d9fff,#0b4fd6 72%)}
+.circ.fv{background:radial-gradient(circle at 32% 28%,#2ee6a8,#0a8a5c 72%)}
+.circ svg{width:32px;height:32px;fill:#fff}
+.circ .fv-t{font-family:'Baloo 2',cursive;font-weight:800;font-size:26px;line-height:1}
+
+/* ---------- sections & cards ---------- */
+.section{margin-top:34px;scroll-margin-top:16px}
+.sec-head{text-align:center;margin-bottom:18px}
+.sec-head h2{
+  display:inline-block;font-family:'Baloo 2',cursive;font-size:21px;font-weight:800;
+  background:#111;color:#ffd400;padding:7px 22px;border-radius:999px;letter-spacing:.4px;
+  box-shadow:3px 3px 0 rgba(0,0,0,.35);
+}
+.sec-head p{margin-top:9px;font-weight:600;font-size:15px}
+.cards{display:flex;flex-direction:column;gap:26px;max-width:560px;margin:0 auto}
+.card{
+  background:#fff;border:2px solid #111;border-radius:18px;padding:14px 14px 16px;
+  box-shadow:5px 5px 0 #111;
+}
+.card h3{font-family:'Baloo 2',cursive;font-size:19px;font-weight:700;text-align:center;line-height:1.3;padding:2px 4px 12px}
+.banner{
+  border-radius:13px;border:1.5px solid rgba(0,0,0,.55);min-height:196px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:20px 16px;color:#fff;position:relative;overflow:hidden;
+}
+.banner::after{content:"";position:absolute;inset:auto -30% -55% -30%;height:75%;background:radial-gradient(50% 100% at 50% 100%,rgba(255,255,255,.28),transparent 70%)}
+.banner>*{position:relative;z-index:1}
+.b-badge{background:#ffd400;color:#111;font-weight:700;font-size:12.5px;letter-spacing:1.2px;padding:3px 14px;border-radius:999px;border:1.5px solid #111;margin-bottom:10px;text-transform:uppercase}
+.b-big{font-family:'Baloo 2',cursive;font-weight:800;font-size:37px;line-height:1.12;text-shadow:2.5px 2.5px 0 rgba(0,0,0,.45)}
+.b-big .hl{color:#ffe81a}
+.b-sub{margin-top:9px;font-size:15.5px;font-weight:600;background:rgba(0,0,0,.38);padding:3px 16px;border-radius:999px}
+.b-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:13px}
+.b-chips span{background:rgba(255,255,255,.94);color:#111;font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:999px}
+.g-physics{background:linear-gradient(140deg,#0b2a6b,#1256c9 55%,#00a3ff)}
+.g-biology{background:linear-gradient(140deg,#064e2b,#0a8a4c 55%,#35c759)}
+.g-combo{background:linear-gradient(140deg,#3b0764,#7c1d9e 52%,#e91e63)}
+.g-class9{background:linear-gradient(140deg,#7a1c00,#d84315 55%,#ff9800)}
+.g-free{background:linear-gradient(140deg,#0f5132,#15965c 60%,#7ed957)}
+.g-varn{background:linear-gradient(140deg,#8e24aa,#d81b60 58%,#fb8c00)}
+.g-abc{background:linear-gradient(140deg,#1565c0,#00acc1 58%,#43a047)}
+.g-rang{background:linear-gradient(140deg,#c2185b,#fb8c00 55%,#fdd835)}
+.g-colour{background:linear-gradient(140deg,#4527a0,#7b1fa2 55%,#ec407a)}
+.g-flower{background:linear-gradient(150deg,#1a0533,#6a1b9a 48%,#ff4081 85%,#ff9100)}
+.g-shaadi{background:linear-gradient(140deg,#7f0000,#c62828 52%,#ef6c00)}
+.g-cal{background:linear-gradient(140deg,#3e2723,#8d6e00 55%,#f9a825)}
+.desc{font-size:15px;line-height:1.5;color:#333;margin:13px 2px 0}
+.price-row{display:flex;align-items:baseline;justify-content:space-between;margin:13px 2px 12px}
+.price{font-family:'Baloo 2',cursive;font-size:23px;font-weight:800}
+.price s{font-size:16px;color:#8a8a8a;font-weight:600;margin-left:6px}
+.off{font-weight:700;font-size:15px;color:#0a7a3d}
+.free-tag{font-weight:700;font-size:15px;color:#0a7a3d}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;
+  background:linear-gradient(180deg,#ffa200,#ff8a00);color:#1a1200;
+  font-family:'Baloo 2',cursive;font-weight:700;font-size:18px;border-radius:999px;
+  border:2px solid #111;box-shadow:3px 3px 0 #111;transition:transform .12s,box-shadow .12s;
+}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+.btn .arr{font-size:20px;line-height:1}
+.btn.free{background:linear-gradient(180deg,#35c759,#15965c);color:#fff}
+
+/* ---------- footer / sticky ---------- */
+footer{text-align:center;margin:44px auto 8px;max-width:560px;font-weight:600;font-size:15px;line-height:1.6}
+footer .mail{display:inline-block;background:#fff;border:1.5px solid #111;border-radius:999px;padding:7px 18px;box-shadow:2.5px 2.5px 0 #111;margin-top:8px;word-break:break-all}
+.sticky-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(180deg,rgba(255,180,0,0),rgba(255,150,0,.92) 38%);
+}
+.sticky-bar a{
+  display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;max-width:560px;margin:0 auto;
+  background:#111;color:#ffd400;font-family:'Baloo 2',cursive;font-weight:800;font-size:19px;
+  border-radius:999px;border:2px solid #111;box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+
+/* ---------- desktop: reference jaisa left profile, right cards ---------- */
+@media(min-width:960px){
+  body{padding-bottom:40px}
+  .wrap{display:grid;grid-template-columns:400px 1fr;gap:56px;align-items:start;padding-top:44px}
+  .profile{position:sticky;top:44px;padding-top:30px}
+  .logo{width:230px;height:230px}
+  .logo svg{width:96px;height:72px}
+  .logo .csb{font-size:30px}
+  h1{font-size:40px}
+  .sticky-bar{display:none}
+  .section:first-child{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Profile ===== -->
+  <header class="profile">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 64 48"><path d="M32 10C26 4 16 3 6 6v34c10-3 20-2 26 4 6-6 16-7 26-4V6c-10-3-20-2-26 4Z" fill="#ffd400"/><path d="M32 10v34" stroke="#111" stroke-width="3"/><path d="M12 14c5-1 10-.6 14 1.6M12 21c5-1 10-.6 14 1.6M52 14c-5-1-10-.6-14 1.6M52 21c-5-1-10-.6-14 1.6" stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      <div class="csb">CHHOTU</div>
+      <div class="tag">STUDY BOOKS</div>
+    </div>
+    <h1>Chhotu Study Books</h1>
+    <p class="bio">Hindi me asaan padhai — Exam Notes, Bacchon ki Books aur Wallpaper Pack. <b>Daam kam, FREE sample pehle!</b></p>
+    <div class="trust">
+      <span>PDF turant download</span><span>FREE sample har product par</span><span>Hindi me samjhaya</span>
+    </div>
+    <nav class="shortcuts" aria-label="Social links">
+      <a class="shortcut" href="https://in.pinterest.com/aitoolsduniya/chhotu-study-books/" target="_blank" rel="noopener">
+        <span class="circ pin"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 .1-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3a4.6 4.6 0 0 0-4.7 4.6c0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.2-.4.1-1.2-.6-2-2.3-2-3.8 0-3.1 2.2-5.9 6.5-5.9 3.4 0 6 2.4 6 5.7 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.3-1.1l-.6 2.4c-.2.9-.8 2-1.3 2.6A10 10 0 1 0 12 2Z"/></svg></span>
+        Pinterest
+      </a>
+      <a class="shortcut" href="https://www.facebook.com/61595065214155" target="_blank" rel="noopener">
+        <span class="circ fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8Z"/></svg></span>
+        Facebook
+      </a>
+      <a class="shortcut" href="https://www.fiverr.com/rajankumar238" target="_blank" rel="noopener">
+        <span class="circ fv"><span class="fv-t">fi</span></span>
+        Fiverr
+      </a>
+    </nav>
+  </header>
+
+  <main id="products">
+
+    <!-- ===== 1) Exam Notes (Young) ===== -->
+    <section class="section" aria-label="Exam Notes">
+      <div class="sec-head">
+        <h2>📚 EXAM NOTES (YOUNG)</h2>
+        <p>SSC · Railway · Police — Hindi 3D Notes, bade akshar, rangin tasveerein</p>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <h3>Sampurn Bhautik Vigyan 3D Notes — Physics (195 Pages)</h3>
+          <div class="banner g-physics">
+            <span class="b-badge">SSC · Railway · Police</span>
+            <div class="b-big">भौतिक विज्ञान<br><span class="hl">3D NOTES</span></div>
+            <div class="b-sub">195 Pages · Hindi me</div>
+            <div class="b-chips"><span>Rangin 3D tasveerein</span><span>Bade akshar</span><span>Har point samjhaya</span></div>
+          </div>
+          <p class="desc">Physics ke saare chapter ek hi PDF me — formula, diagram aur exam wale point, bina bore hue padho.</p>
+          <div class="price-row"><span class="price">₹99<s>₹199</s></span><span class="off">50% off</span></div>
+          <a class="btn" href="https://whop.com/virandra3388mehtaa-collab-github-io/sampurn-bhautik-vigyan-3d-notes-hindi-ssc-railway-police-physics-195-pages/" target="_blank" rel="noopener">Get it now <span class="arr">→</span></a>
+        </article>
+
+        <article class="card">
+          <h3>Sampurn Jeev Vigyan 3D Notes — Biology (119 Pages)</h3>
+          <div class="banner g-biology">
+            <span class="b-badge">23 Chapters</span>
+            <div class="b-big">जीव विज्ञान<br><span class="hl">3D NOTES</span></div>
+            <div class="b-sub">119 Pages · Hindi me</div>
+            <div class="b-chips"><span>Rangin 3D tasveerein</span><span>Bade akshar</span><span>Exam point highlight</span></div>
+          </div>
+          <p class="desc">Biology ke 23 chapter tasveeron ke saath — sharir, ped-paudhe, bimariyan, sab asaan Hindi me.</p>
+          <div class="price-row"><span class="price">₹99<s>₹199</s></span><span class="off">50% off</span></div>
+          <a class="btn" href="https://whop.com/virandra3388mehtaa-collab-github-io/sampurn-jeev-vigyan-3d-notes-hindi-ssc-railway-police-biology-119-pages-23-ch/" target="_blank" rel="noopener">Get it now <span class="arr">→</span></a>
+        </article>
+
+        <article class="card">
+          <h3>Physics + Biology 3D Notes Combo (314 Pages)</h3>
+          <div class="banner g-combo">
+            <span class="b-badge">Sabse Sasta Combo</span>
+            <div class="b-big">PHYSICS + BIOLOGY<br><span class="hl">COMBO PACK</span></div>
+            <div class="b-sub">314 Pages · Dono subject ek saath</div>
+            <div class="b-chips"><span>₹198 ki jagah ₹149</span><span>SSC · Railway · Police</span></div>
+          </div>
+          <p class="desc">Dono 3D Notes ek saath lo aur paise bachao — Science ke do sabse bade subject cover.</p>
+          <div class="price-row"><span class="price">₹149<s>₹299</s></span><span class="off">50% off</span></div>
+          <a class="btn" href="https://whop.com/virandra3388mehtaa-collab-github-io/physics-biology-3d-notes-combo-hindi-ssc-railway-police-314-pages/" target="_blank" rel="noopener">Get it now <span class="arr">→</span></a>
+        </article>
+
+        <article class="card">
+          <h3>Class 9 Science Hindi Notes Combo (324 Pages)</h3>
+          <div class="banner g-class9">
+            <span class="b-badge">Class 9 · Hindi Medium</span>
+            <div class="b-big">कक्षा 9 विज्ञान<br><span class="hl">NOTES COMBO</span></div>
+            <div class="b-sub">Physics + Chemistry + Biology · 324 Pages</div>
+            <div class="b-chips"><span>450 prashn-uttar</span><span>Rangin chitra</span><span>Bade akshar</span></div>
+          </div>
+          <p class="desc">Teenon subject ke notes ek combo me — school exam aur board ki taiyaari ke liye perfect.</p>
+          <div class="price-row"><span class="price">₹99</span><span class="free-tag">FREE sample bhi hai</span></div>
+          <a class="btn" href="https://whop.com/virandra3388mehtaa-collab-github-io/class-9-science-hindi-notes-combo-physics-chemistry-biology-324-pages/" target="_blank" rel="noopener">Get it now <span class="arr">→</span></a>
+        </article>
+
+        <article class="card">
+          <h3>FREE Sample — Physics 3D Notes (12 Pages)</h3>
+          <div class="banner g-free">
+            <span class="b-badge">Bilkul FREE</span>
+            <div class="b-big">PHYSICS SAMPLE<br><span class="hl">₹0</span></div>
+            <div class="b-sub">12 Pages · Pehle dekho, phir kharido</div>
+            <div class="b-chips"><span>3D tasveerein</span><span>Hindi me</span></div>
+          </div>
+          <p class="desc">Paisa lagane se pehle Physics sample padh ke dekho — quality pasand aaye tabhi full notes lo.</p>
+          <div class="price-row"><span class="price">₹0</span><span class="free-tag">100% FREE</span></div>
+          <a class="btn free" href="https://whop.com/virandra3388mehtaa-collab-github-io/" target="_blank" rel="noopener">FREE Sample Lo <span class="arr">→</span></a>
+        </article>
+
+        <article class="card">
+          <h3>FREE Sample — Biology 3D Notes (12 Pages)</h3>
+          <div class="banner g-free">
+            <span class="b-badge">Bilkul FREE</span>
+            <div class="b-big">BIOLOGY SAMPLE<br><span class="hl">₹0</span></div>
+            <div class="b-sub">12 Pages · Pehle dekho, phir kharido</div>
+            <div class="b-chips"><span>3D tasveerein</span><span>Hindi me</span></div>
+          </div>
+          <p class="desc">Biology ka sample muft me padho — chapter aur tasveerein dekh ke faisla karo.</p>
+          <div class="price-row"><span class="price">₹0</span><span class="free-tag">100% FREE</span></div>
+          <a class="btn free" href="https://whop.com/virandra3388mehtaa-collab-github-io/" target="_blank" rel="noopener">FREE Sample Lo <span class="arr">→</span></a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== 2) Bacchon ki Books ===== -->
+    <section class="section" aria-label="Bacchon ki Books">
+      <div class="sec-head">
+        <h2>🎨 BACCHON KI BOOKS</h2>
+        <p>Chhote bacchon ke liye rang-birangi seekhne wali books (PDF, ghar par print karo)</p>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <h3>Hindi Varnamala Workbook (58 Pages, A4)</h3>
+          <div class="banner g-varn">
+            <span class="b-badge">अ आ इ ई</span>
+            <div class="b-big">हिंदी वर्णमाला<br><span class="hl">WORKBOOK</span></div>
+            <div class="b-sub">58 Pages · Tracing + Rang Bharna</div>
+            <div class="b-chips"><span>Bade akshar</span><span>FREE 5 page sample</span></div>
+          </div>
+          <p class="desc">Akshar pehchanna, ungli ghumana aur rang bharna — baccha khel-khel me Hindi seekhega.</p>
+          <div class="price-row"><span class="price">₹149</span><span class="free-tag">FREE sample bhi hai</span></div>
+          <a class="btn" href="https://whop.com/virandra3388mehtaa-collab-github-io/hindi-varnamala-workbook-tracing-rang-bharna-58-pages-a4-pdf/" target="_blank" rel="noopener">Get it now <span class="arr">→</span></a>
+        </article>
+
+        <article class="card">
+          <h3>ABC 123 Flash Cards (46 Big Cards)</h3>
+          <div class="banner g-abc">
+            <span class="b-badge">Age 2–6</span>
+            <div class="b-big">ABC 123<br><span class="hl">FLASH CARDS</span></div>
+            <div class="b-sub">46 Bade Cards · Hindi + English</div>
+            <div class="b-chips"><span>Print &amp; Play</span><span>Certificate bonus</span><span>FREE 8 card sample</span></div>
+          </div>
+          <p class="desc">Har number ke saath utni hi tasveerein — ginti aur akshar dono ek saath pakke honge.</p>
+          <div class="price-row"><span class="price">₹99</span><span class="free-tag">FREE sample bhi hai</span></div>
+          <a class="btn" href="https://whop.com/virandra3388mehtaa-collab-github-io/products/abc-123-flash-cards-46-big-cards-hindi-english-print-play-ages-2-6/" target="_blank" rel="noopener">Get it now <span class="arr">→</span></a>
+        </article>
+
+        <article class="card">
+          <h3>Hindi Rang-Birangi Activity Book (84 Pages)</h3>
+          <div class="banner g-rang">
+            <span class="b-badge">Age 4–8</span>
+            <div class="b-big">रंग-बिरंगी<br><span class="hl">ACTIVITY BOOK</span></div>
+            <div class="b-sub">84 Pages · Varnamala + Ginti + Khel</div>
+            <div class="b-chips"><span>Poori rangin</span><span>FREE 5 page sample</span></div>
+          </div>
+          <p class="desc">Rang bharna, jodna, ginti aur akshar — 84 page ka mazedaar kaam, mobile se door rakhega.</p>
+          <div class="price-row"><span class="price">₹149</span><span class="free-tag">FREE sample bhi hai</span></div>
+          <a class="btn" href="https://whop.com/virandra3388mehtaa-collab-github-io/products/hindi-rang-birangi-activity-book-84-pages-varnamala-ginti-ages-4-8-pdf/" target="_blank" rel="noopener">Get it now <span class="arr">→</span></a>
+        </article>
+
+        <article class="card">
+          <h3>Kids Colouring Pages (25 Pages)</h3>
+          <div class="banner g-colour">
+            <span class="b-badge">Rang Bharo</span>
+            <div class="b-big">COLOURING<br><span class="hl">PAGES</span></div>
+            <div class="b-sub">25 Pages · Janwar aur Mazedaar Tasveerein</div>
+            <div class="b-chips"><span>Badi saaf lines</span><span>FREE 3 page sample</span></div>
+          </div>
+          <p class="desc">Badi-badi tasveerein jinme chhote haath aasani se rang bhar sakein — print karo, rang do.</p>
+          <div class="price-row"><span class="price">₹99</span><span class="free-tag">FREE sample bhi hai</span></div>
+          <a class="btn" href="https://whop.com/virandra3388mehtaa-collab-github-io/" target="_blank" rel="noopener">Get it now <span class="arr">→</span></a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== 3) Wallpaper & Prompts ===== -->
+    <section class="section" aria-label="Wallpaper and Prompts">
+      <div class="sec-head">
+        <h2>🌸 WALLPAPER &amp; PROMPTS</h2>
+        <p>Phone ke liye HD wallpaper + wahi banane ke prompts</p>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <h3>106 Flower Phoenix AI Wallpapers + Prompts (1440×2560)</h3>
+          <div class="banner g-flower">
+            <span class="b-badge">106 HD Images</span>
+            <div class="b-big">FLOWER PHOENIX<br><span class="hl">WALLPAPERS</span></div>
+            <div class="b-sub">1440×2560 · Phone ke liye perfect</div>
+            <div class="b-chips"><span>106 wallpaper</span><span>106 prompts saath me</span><span>Phool · Phoenix · Mor</span></div>
+          </div>
+          <p class="desc">Har wallpaper ke saath uska prompt bhi — khud bhi waisi hi image bana sakte ho.</p>
+          <div class="price-row"><span class="price">₹99</span><span class="free-tag">FREE sample bhi hai</span></div>
+          <a class="btn" href="https://whop.com/virandra3388mehtaa-collab-github-io/106-flower-phoenix-ai-wallpapers-prompts-phone-1440x2560/" target="_blank" rel="noopener">Get it now <span class="arr">→</span></a>
+        </article>
+
+        <article class="card">
+          <h3>FREE Sample — 8 Flower Phoenix Wallpapers</h3>
+          <div class="banner g-free">
+            <span class="b-badge">Bilkul FREE</span>
+            <div class="b-big">8 WALLPAPER<br><span class="hl">FREE ₹0</span></div>
+            <div class="b-sub">Pehle lagao, phir pura pack lo</div>
+            <div class="b-chips"><span>HD quality</span><span>Phone size</span></div>
+          </div>
+          <p class="desc">8 wallpaper muft me download karke phone par lagao — quality dekh ke faisla karo.</p>
+          <div class="price-row"><span class="price">₹0</span><span class="free-tag">100% FREE</span></div>
+          <a class="btn free" href="https://whop.com/virandra3388mehtaa-collab-github-io/free-sample-8-flower-phoenix-ai-wallpapers/" target="_blank" rel="noopener">FREE Sample Lo <span class="arr">→</span></a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== 4) Aur Products ===== -->
+    <section class="section" aria-label="Aur Products">
+      <div class="sec-head">
+        <h2>✨ AUR PRODUCTS</h2>
+        <p>Shaadi aur ghar ke kaam ki cheezein</p>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <h3>Shaadi Biodata + Wedding E-Invite Hindi Pack</h3>
+          <div class="banner g-shaadi">
+            <span class="b-badge">Naam-Photo Hum Daal Denge</span>
+            <div class="b-big">शादी बायोडाटा<br><span class="hl">+ E-INVITE</span></div>
+            <div class="b-sub">6 Biodata + 5 WhatsApp Invite</div>
+            <div class="b-chips"><span>Haldi · Mehndi · Sangeet</span><span>24 ghante me taiyaar</span><span>FREE sample</span></div>
+          </div>
+          <p class="desc">Naam, photo, tareekh bhejo — taiyaar biodata aur invite card hum bana kar denge.</p>
+          <div class="price-row"><span class="price">₹199</span><span class="free-tag">FREE sample bhi hai</span></div>
+          <a class="btn" href="https://whop.com/virandra3388mehtaa-collab-github-io/products/shaadi-biodata-wedding-e-invite-hindi-pack-naam-photo-hum-daal-denge/" target="_blank" rel="noopener">Get it now <span class="arr">→</span></a>
+        </article>
+
+        <article class="card">
+          <h3>Royal Golden Calendar 2027 (A4 PDF)</h3>
+          <div class="banner g-cal">
+            <span class="b-badge">2027 Calendar</span>
+            <div class="b-big">ROYAL GOLDEN<br><span class="hl">CALENDAR 2027</span></div>
+            <div class="b-sub">14 Pages · Hindi + English · A4</div>
+            <div class="b-chips"><span>Shahi design</span><span>Print karke lagao</span><span>FREE sample</span></div>
+          </div>
+          <p class="desc">Sunehra shahi design wala calendar — ghar ya dukaan ki deewar ke liye shandaar.</p>
+          <div class="price-row"><span class="price">₹149</span><span class="free-tag">FREE sample bhi hai</span></div>
+          <a class="btn" href="https://whop.com/virandra3388mehtaa-collab-github-io/royal-golden-calendar-2027-shahi-mahal-hindi-english-wall-calendar-a4-pdf/" target="_blank" rel="noopener">Get it now <span class="arr">→</span></a>
+        </article>
+
+      </div>
+    </section>
+
+    <footer>
+      <div>Koi sawal ho ya order me dikkat aaye to email karo —</div>
+      <a class="mail" href="mailto:rajankumarpartaa@gmail.com">rajankumarpartaa@gmail.com</a>
+      <div style="margin-top:14px">© Chhotu Study Books · Rajan Kumar</div>
+    </footer>
+  </main>
+</div>
+
+<div class="sticky-bar">
+  <a href="#products">Saare Products Dekho <span aria-hidden="true">↓</span></a>
+</div>
+</body>
+</html>
